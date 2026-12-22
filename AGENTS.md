@@ -11,7 +11,7 @@ This file routes agents to the right context. Read it first, then the file it po
 ## Layout
 
 - `01_contract` to `05_followup` hold the pipeline stages. Each stage has its own `CONTEXT.md`.
-- `tests/` holds contract, parity and behaviour tests.
+- `tests/` holds the contract and parity tests. Runtime behaviour tests arrive in later tasks.
 - `scripts/` holds `verify.sh` and `generate_workflow_contract.mjs`.
 - `workflows/` holds the generated contract fragment. The front desk workflow arrives in FD-05.
 - `evals/conversations/` holds recorded conversations for the eval runner.
