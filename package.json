@@ -15,5 +15,6 @@
     "mutate": "node scripts/mutation_check.ts",
     "smoke:n8n": "bash scripts/n8n_smoke.sh",
     "smoke:ollama": "ALLOW_REAL_MODEL=1 node scripts/smoke_ollama.ts"
-  }
+  },
+  "type": "module"
 }

@@ -1,7 +1,7 @@
-const { test } = require("node:test");
-const assert = require("node:assert/strict");
-const { spawnSync } = require("node:child_process");
-const {
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import {
   copyFileSync,
   existsSync,
   mkdirSync,
@@ -9,11 +9,12 @@ const {
   readFileSync,
   rmSync,
   writeFileSync,
-} = require("node:fs");
-const { tmpdir } = require("node:os");
-const { dirname, join } = require("node:path");
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const repoRoot = dirname(__dirname);
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const generatorName = "scripts/generate_workflow_contract.mjs";
 const generatorSource = join(repoRoot, generatorName);
 const canonicalRel = "01_contract/conversation.state.json";
