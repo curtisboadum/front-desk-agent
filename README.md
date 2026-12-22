@@ -67,7 +67,6 @@ Requirements: Node 26 (built-ins only; no install step). macOS may need `DEVELOP
 - [Demo notes](docs/demo.md)
 - [Eval report](docs/eval-report.md)
 - [Review dispositions](docs/reviews/dispositions.md)
-- [Publish gate](docs/evidence/publish-gate.md)
 - [Landing page and recorded replay](docs/index.html)
 - [Metrics dashboard](docs/metrics.html)
 
