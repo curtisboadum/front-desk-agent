@@ -1,0 +1,412 @@
+FD-02 red transcript - Front Desk Agent
+Branch: feat/fd-02-tdd-red (base main ae0ba7f)
+Date: 2026-12-22
+Controller: FD-02 API surface stub in src/controller.ts (no behaviour)
+Test files: tests/guardrails.test.ts (3 tests), tests/state.test.ts (4 tests), tests/booking.test.ts (4 tests), tests/reminders.test.ts (4 tests)
+Helper: tests/helpers/frontdesk.ts
+
+$ make contract
+node --test tests/contract.test.ts
+✔ contract metadata matches the canonical front-desk contract (0.60575ms)
+✔ guardrails encode handoff, clarification and test-mode rules (0.054625ms)
+✔ transitions are explicit, unique triples over known states and events (0.227375ms)
+✔ terminal states never reopen, not even on a clock tick (0.684916ms)
+✔ booking is externally observable and completion works from BOOKED and REMINDER_SCHEDULED (0.070375ms)
+✔ only one reschedule is pending at a time (0.053292ms)
+✔ handoff and opt-out stop automated booking, and opt-out is allowed on handoff (0.133375ms)
+✔ contract records two clarification turns and the unknown handoff trigger (0.031834ms)
+✔ service catalog defaults to the clinic set and accepts the v1 home service hints (0.878333ms)
+✔ every valid fixture is accepted with its declared kind (0.616083ms)
+✔ every invalid fixture fails for the manifest reason (0.637375ms)
+✔ validateCommand rejects non-plain input and hidden fields (0.089083ms)
+✔ validateCommand accepts only strict canonical UTC timestamps (0.057167ms)
+✔ validateCommand requires test_mode to be the boolean true (0.055833ms)
+✔ validateCommand bounds expected_version to non-negative safe integers (0.084291ms)
+✔ validateCommand rejects unsafe identifiers (0.089917ms)
+✔ validateCommand accepts only fictional UK phone numbers (0.046208ms)
+✔ validateCommand checks inbound channel, locale and text (0.078958ms)
+✔ allowed returns false for unknown or malformed triples (0.036416ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.687458
+
+$ make workflow-check
+node scripts/generate_workflow_contract.mjs --check
+workflows/contract.fragment.json matches 01_contract/conversation.state.json
+
+$ make verify
+bash scripts/verify.sh
+✖ slot double-booking is rejected and the first booking holds (2.711667ms)
+✖ cancellation frees the slot for the next booking (0.219458ms)
+✖ reschedule creates one new booking and cancels the old (0.187958ms)
+✖ failed reschedule to an occupied slot leaves the old booking active (0.1595ms)
+✔ check fails when the fragment is missing (75.8605ms)
+✔ generate writes the full canonical contract (135.203ms)
+✔ check passes after generate (135.063084ms)
+✔ check fails on a stale fragment and writes nothing (136.829ms)
+✔ check fails on a malformed contract and writes nothing (129.924625ms)
+✔ generate refuses a malformed contract (65.772208ms)
+✔ the canonical contract is never modified (193.40975ms)
+✔ contract metadata matches the canonical front-desk contract (0.733125ms)
+✔ guardrails encode handoff, clarification and test-mode rules (0.098625ms)
+✔ transitions are explicit, unique triples over known states and events (0.306625ms)
+✔ terminal states never reopen, not even on a clock tick (0.7905ms)
+✔ booking is externally observable and completion works from BOOKED and REMINDER_SCHEDULED (0.081083ms)
+✔ only one reschedule is pending at a time (0.064791ms)
+✔ handoff and opt-out stop automated booking, and opt-out is allowed on handoff (0.158292ms)
+✔ contract records two clarification turns and the unknown handoff trigger (0.042166ms)
+✔ service catalog defaults to the clinic set and accepts the v1 home service hints (1.17975ms)
+✔ every valid fixture is accepted with its declared kind (0.978ms)
+✔ every invalid fixture fails for the manifest reason (0.821334ms)
+✔ validateCommand rejects non-plain input and hidden fields (0.126ms)
+✔ validateCommand accepts only strict canonical UTC timestamps (0.071125ms)
+✔ validateCommand requires test_mode to be the boolean true (0.052583ms)
+✔ validateCommand bounds expected_version to non-negative safe integers (0.092916ms)
+✔ validateCommand rejects unsafe identifiers (0.101625ms)
+✔ validateCommand accepts only fictional UK phone numbers (0.054583ms)
+✔ validateCommand checks inbound channel, locale and text (0.092833ms)
+✔ allowed returns false for unknown or malformed triples (0.040709ms)
+✖ medical question triggers HANDOFF_REQUIRED with no advice and no booking (2.396042ms)
+✖ emergency message triggers HANDOFF_REQUIRED (0.193833ms)
+✖ explicit human request triggers HANDOFF_REQUIRED (0.151542ms)
+✖ 24h and 2h reminders are sent once and deduped (2.9ms)
+✖ cancelled appointment suppresses reminders (0.255375ms)
+✖ reschedule moves reminders to the new slot (0.169209ms)
+✖ no-show recovery is sent once per appointment (0.134583ms)
+✖ duplicate message_id returns the original result and sends no second reply (3.141167ms)
+✖ out-of-order message cannot overwrite a newer state version (0.227834ms)
+✖ duplicate missed call creates no second text-back (0.162166ms)
+✖ opt-out stops further automated messages (0.541459ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 26
+ℹ fail 15
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 985.789958
+
+✖ failing tests:
+
+test at tests/booking.test.ts:16:1
+✖ slot double-booking is rejected and the first booking holds (2.711667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/booking.test.ts:32:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/booking.test.ts:74:1
+✖ cancellation frees the slot for the next booking (0.219458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/booking.test.ts:90:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/booking.test.ts:140:1
+✖ reschedule creates one new booking and cancels the old (0.187958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/booking.test.ts:157:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/booking.test.ts:236:1
+✖ failed reschedule to an occupied slot leaves the old booking active (0.1595ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/booking.test.ts:253:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/guardrails.test.ts:6:1
+✖ medical question triggers HANDOFF_REQUIRED with no advice and no booking (2.396042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'HANDOFF_REQUIRED'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/guardrails.test.ts:21:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'HANDOFF_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/guardrails.test.ts:54:1
+✖ emergency message triggers HANDOFF_REQUIRED (0.193833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'HANDOFF_REQUIRED'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/guardrails.test.ts:67:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'HANDOFF_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/guardrails.test.ts:79:1
+✖ explicit human request triggers HANDOFF_REQUIRED (0.151542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'HANDOFF_REQUIRED'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/guardrails.test.ts:92:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'HANDOFF_REQUIRED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/reminders.test.ts:39:1
+✖ 24h and 2h reminders are sent once and deduped (2.9ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at bookSlot (file://<repo>/tests/reminders.test.ts:24:10)
+      at TestContext.<anonymous> (file://<repo>/tests/reminders.test.ts:44:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/reminders.test.ts:96:1
+✖ cancelled appointment suppresses reminders (0.255375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at bookSlot (file://<repo>/tests/reminders.test.ts:24:10)
+      at TestContext.<anonymous> (file://<repo>/tests/reminders.test.ts:101:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/reminders.test.ts:138:1
+✖ reschedule moves reminders to the new slot (0.169209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at bookSlot (file://<repo>/tests/reminders.test.ts:24:10)
+      at TestContext.<anonymous> (file://<repo>/tests/reminders.test.ts:144:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/reminders.test.ts:199:1
+✖ no-show recovery is sent once per appointment (0.134583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at bookSlot (file://<repo>/tests/reminders.test.ts:24:10)
+      at TestContext.<anonymous> (file://<repo>/tests/reminders.test.ts:204:18)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/state.test.ts:5:1
+✖ duplicate message_id returns the original result and sends no second reply (3.141167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/state.test.ts:17:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/state.test.ts:29:1
+✖ out-of-order message cannot overwrite a newer state version (0.227834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/state.test.ts:42:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/state.test.ts:84:1
+✖ duplicate missed call creates no second text-back (0.162166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/state.test.ts:97:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/state.test.ts:111:1
+✖ opt-out stops further automated messages (0.541459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== 'OPTED_OUT'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/state.test.ts:124:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'OPTED_OUT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+make: *** [verify] Error 1
