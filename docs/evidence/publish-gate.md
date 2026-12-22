@@ -31,3 +31,13 @@
 ## Release decision
 
 Publish approved and executed under the owner's explicit "go" instruction for the filled FD-03..FD-10 prompt. Programme queue bookkeeping (`flowaudit-portfolio-programme/tasks.json`, `PROJECT_STATUS.md`) remains a supervisor step outside this repository's writable scope.
+
+## v1.0.1 patch release
+
+22 December 2026 UTC. Release commit `a8953d01e1f02bdf0319d08bf57e45fc64de0e59`; annotated tag and GitHub release `v1.0.1` at https://github.com/curtisboadum/front-desk-agent/releases/tag/v1.0.1. The `v1.0.0` tag and release remain unchanged at `7728b843269106400c0974c99caf96aac6dd3034`.
+
+- Main CI run https://github.com/curtisboadum/front-desk-agent/actions/runs/51176303580 succeeded at `a8953d0`; tag CI run https://github.com/curtisboadum/front-desk-agent/actions/runs/51176371536 succeeded; Pages build run https://github.com/curtisboadum/front-desk-agent/actions/runs/51176301919 succeeded.
+- Live index SHA-256 equals local `docs/index.html`: `8f9a3069d779700d3221ed2c989695c784d66ccbf7a23be79cc18935bf20ec4a`.
+- Public unauthenticated clean clone at `a8953d0`: `make verify` exit 0 — 78/78 tests, 28/28 evals, forbidden outputs 0, handoff accuracy 1 (7 expected / 7 detected), 3/3 mutations killed, repository check OK.
+- Changes: no-show recovery template now includes the test-mode rebook link (`https://front-desk.test/book?ref=<appointment_id>`); month-end/year-boundary and Europe/London spring/autumn DST reminder boundary tests added in `tests/time-edges.test.ts`. Total suite 78 tests.
+- Boundaries unchanged: local-first test mode, simulators only, synthetic fictional data, no live telephony/SMS/WhatsApp/CRM/production calendar, no human cold-read or usability study. Live production gaps are documented in `docs/production-readiness.md`.
