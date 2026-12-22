@@ -1,0 +1,9 @@
+title = "Front Desk Agent gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic CRM test fixture key used in pre-release commits; current tree uses low-entropy test-only-key"
+regexTarget = "match"
+regexes = ['''synthetic-signing-key-0001''']

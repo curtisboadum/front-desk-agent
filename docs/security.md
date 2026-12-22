@@ -24,3 +24,7 @@ Front Desk Agent is a local demonstration. Its security posture is fail-closed b
 - Handoff summaries mask email and phone-like strings and are capped at 160 characters, but this is not a full DLP system; do not submit real personal or health data.
 - Optional Ollama classification is advisory and may be wrong; the rules classifier is the default authority.
 - No production authentication/SSO, secret manager, TLS or hosting deployment is included.
+
+## Secret scanning
+
+`gitleaks` 8.30.1 scans the working tree and history clean. `.gitleaks.toml` documents one allowlist entry for the synthetic CRM test fixture string `synthetic-signing-key-0001` that appeared in pre-release commits; the current tree uses the low-entropy fixture value `test-only-key`. No real secrets or personal data are present.

@@ -1,0 +1,32 @@
+# Front Desk Agent v1.0.0 publish gate
+
+22 December 2026 UTC · Release commit `7728b843269106400c0974c99caf96aac6dd3034`
+
+## Public release
+
+- Repository: https://github.com/curtisboadum/front-desk-agent (public, MIT)
+- Landing page / recorded replay: https://curtisboadum.github.io/front-desk-agent/
+- Release: https://github.com/curtisboadum/front-desk-agent/releases/tag/v1.0.0
+- Tag: `v1.0.0` at `7728b843269106400c0974c99caf96aac6dd3034`
+- Main CI run: https://github.com/curtisboadum/front-desk-agent/actions/runs/51164519089 (success at release commit)
+- Tag CI run: https://github.com/curtisboadum/front-desk-agent/actions/runs/51164636075 (success at release tag)
+- Pages build run: https://github.com/curtisboadum/front-desk-agent/actions/runs/51164528618 (success at release commit)
+
+## Verification evidence
+
+- Local candidate `7728b84`: `make verify` passed 75/75 tests, workflow-fragment parity, evals 28/28 with forbidden output count 0 and handoff accuracy 1 (7 expected / 7 detected), 3/3 mutations killed and repository check OK. Transcript: `docs/evidence/final-verify.txt`.
+- Public unauthenticated clean clone at `7728b84`: `make verify` exit 0 with the same 75/75 tests, 28/28 evals, 3/3 mutations and repository check OK; cloned working tree clean. Transcript: `docs/evidence/public-clean-clone.txt`.
+- Live Pages checks: `/` 200 and SHA-256 equals `docs/index.html` (`346eb476a24050e3b48dfca5e705667082331056a43ef5a356aa6afbdffff354`); `/media/demo.mp4` 200, 2,931,239 bytes and SHA-256 equals `docs/media/demo.mp4` (`f0ad13cc714a116d35a5270d37446144c7bb71976fd273e2e7b55e2b77b45fb7`); `/metrics.html`, `/eval-report.md`, `/media/poster.jpg`, `/media/screenshots/03-booked.png` and `/evidence/final-verify.txt` returned 200.
+- Demo media: `docs/media/demo.mp4` 68.346125 s, 1280x720, 25 fps, H.264/AAC; 9 screenshots; poster.
+- n8n 2.50.17 headless smoke passed (`docs/evidence/fd05-n8n-smoke.txt`); optional Ollama smoke recorded (`docs/evidence/fd05-ollama-smoke.txt`).
+- Gitleaks 8.30.1: working tree and 12-commit history clean with `.gitleaks.toml`. The config documents one allowlist entry for the synthetic CRM test fixture string `synthetic-signing-key-0001` used in pre-release commits; the current tree uses low-entropy `test-only-key`. No real secrets or personal data found; all commit identities use the GitHub noreply address.
+- Independent reviews: code review PASS after recheck; security review PASS after recheck; QA clean-clone PASS. All findings dispositioned in `docs/reviews/dispositions.md`; regression tests in `tests/review-fixes.test.ts`.
+
+## Cold-read and limits
+
+- No human cold-read or usability study was run; the walkthrough is `docs/index.html` (landing + recorded replay), `docs/media/demo.mp4`, `docs/demo.md`, `docs/runbook.md` and `docs/eval-report.md`.
+- Test mode only: no live telephony, SMS, WhatsApp, Respond.io, CRM or production calendar; no real patient data, EMR, clinical advice or Arabic review. Benchmarks are local in-memory SQLite timings, not a production SLA. See `docs/limits.md`.
+
+## Release decision
+
+Publish approved and executed under the owner's explicit "go" instruction for the filled FD-03..FD-10 prompt. Programme queue bookkeeping (`flowaudit-portfolio-programme/tasks.json`, `PROJECT_STATUS.md`) remains a supervisor step outside this repository's writable scope.
