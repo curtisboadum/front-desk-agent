@@ -29,3 +29,13 @@ QA-03 [Low] `docs/evidence/final-verify.txt:93,95` - counts 24 Markdown/150 text
 
 ## Verdict
 PASS for clean-clone execution and product evidence. QA-01 to QA-03 remain documentation/tooling follow-ups. Clean-clone verification: PASS (`make verify` exit 0, HEAD `6913f259a7296e07cfb997db0e815ee5d9968801`, clean tree).
+
+## Recheck (d3bdb35)
+
+Rechecked main at `d3bdb352ef58e6682dd05c22c409b563e73b077d` (clean tree, 2026-12-22). `make verify` exited 0: 75/75 tests, 28/28 evals (forbidden 0, handoff_accuracy 1), 3/3 mutations killed, repository check OK (12 links across 27 Markdown files, 156 text files scanned). Live `curl` checks returned 200 for repository, release v1.0.0, three CI/Pages runs, Pages root and requested assets. CI pages show success at `7728b84`; tag `v1.0.0` peels to `7728b84`; Pages root and demo SHA-256 hashes match local files. Gitleaks worktree scan and 13-commit history scan both exited 0 with no leaks.
+
+- QA-01 **Resolved** (`publish-gate.md`): `docs/evidence/publish-gate.md` exists; EVIDENCE.md and README.md link it; public URLs, CI, tag and Pages hashes verified.
+- QA-02 **Resolved**: fixtures use `test-only-key`; `.gitleaks.toml` documents the synthetic allowlist; both gitleaks scans clean.
+- QA-03 **Resolved**: `docs/evidence/final-verify.txt` counts (27 Markdown/156 text files) match this clean run.
+
+**Verdict: PASS.** No open QA findings.
