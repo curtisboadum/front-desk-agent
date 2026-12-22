@@ -34,3 +34,7 @@ Reviewed candidate: `feat/fd-v1-build` at `2b60168`. Reviewers were independent 
 ## Outcome
 
 No High or Medium finding is left unresolved. All findings above were fixed and covered by regression tests in `tests/review-fixes.test.ts` (75 tests total). Clean-clone QA result is in `qa.md`; final green verification is in `docs/evidence/final-verify.txt`.
+
+## Publication history note
+
+Before publication, the FD-02 commit author identity was normalised to the GitHub noreply address (`192435264+curtisboadum@users.noreply.github.com`) on all commits; file trees are unchanged. Pre-normalisation SHAs referenced in the reviewer reports map as: reviewed candidate `2b60168` → `c31be3e`; fixed candidate `4fd15fc` → `f0480b2`; recheck commit `e2981e1` → `ed319ca`. QA clean-clone review runs on the final tree.
