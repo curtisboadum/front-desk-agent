@@ -1,12 +1,10 @@
 # CONTEXT
 
-Front Desk Agent is a local-first message pipeline for a front desk. It reads inbound messages and missed calls, normalises them, routes each request to a service, books or changes appointments and follows up.
-
-The repository follows the ICM form. Every numbered folder is one stage of the pipeline and carries its own `CONTEXT.md`. Read the stage context before you change a stage.
+Front Desk Agent is a local-first message pipeline for a front desk. It reads inbound messages and missed calls, normalises them, routes each request to a service, books or changes appointments and follows up. It is a test-mode portfolio demo; outbound messages stay in a local test inbox and no live telephony, SMS or calendar is connected.
 
 ## Current stage
 
-FD-01 is in place: the repository scaffold, contract parity generator, CI, canonical contract, valid and invalid fixtures, contract validator, contract tests and stage contexts are present. Runtime conversations, routing, booking, follow-up and evals arrive in later tasks.
+v1.0.0 complete: the contract, controller, SQLite persistence, adapters, local demo page, n8n workflow, 28 scripted evals, mutation checks, benchmark, docs, media and reviews are in place.
 
 ## Map
 
@@ -17,10 +15,14 @@ FD-01 is in place: the repository scaffold, contract parity generator, CI, canon
 | `03_route` | Service routing, guardrails and classification |
 | `04_book` | Slots, booking, changes and reminders |
 | `05_followup` | No-show recovery, CRM sync and handoff |
-| `scripts` | Verification and workflow contract generation |
-| `tests` | Contract, parity and behaviour tests |
-| `docs/evidence` | Saved command output for claims in `EVIDENCE.md` |
+| `src` | Validator, controller, database, templates, reminders, server and adapters |
+| `demo` | Local synthetic chat and missed-call simulator page |
+| `evals` | Eval runner and 28 scripted conversation files |
+| `workflows` | Pinned n8n 2.50.17 workflow and error workflow |
+| `scripts` | Verification, mutation, benchmark, n8n/Ollama smoke and repository checks |
+| `tests` | Contract, runtime, adapter, adversarial, eval, n8n and server tests |
+| `docs` | Portfolio landing page, metrics, reports, media, reviews and evidence |
 
 ## Commands
 
-`make verify` runs every test and the workflow contract check. `make contract` runs the contract tests alone. `make workflow-check` checks the generated fragment against the canonical contract.
+`make verify` runs all offline checks. `make demo` serves the local demo at http://127.0.0.1:15900/demo/. `make contract` runs contract tests. `make workflow-check` checks the generated fragment. `make evals`, `make benchmark`, `make mutate`, `make smoke-n8n` and `make smoke-ollama` run the named tasks.

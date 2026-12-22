@@ -1,14 +1,22 @@
 # Evidence
 
-| Claim | Evidence |
-| --- | --- |
-| The parity generator copies the canonical contract byte for byte | `tests/contract-parity.test.ts`, `docs/evidence/fd01-parity-green.txt` |
-| The parity check fails on a missing or stale fragment and on a malformed contract | `tests/contract-parity.test.ts`, `docs/evidence/fd01-parity-red.txt` |
-| The parity check never writes to the contract or the fragment | `tests/contract-parity.test.ts` |
-| Every valid fixture is accepted with its declared kind | `tests/contract.test.ts`, `docs/evidence/fd01-green.txt`, `fixtures/valid/` |
-| Every invalid fixture fails for its declared reason | `tests/contract.test.ts`, `docs/evidence/fd01-green.txt`, `fixtures/invalid/` |
-| Command validation rejects malformed shapes, hidden fields, unsafe identifiers, invalid timestamps, phones, services, channels, locales, versions and test-mode values | `tests/contract.test.ts`, `src/contract.ts` |
-| The contract records `COMPLETED` and `appointment.completed` for completion from `BOOKED` and `REMINDER_SCHEDULED` | `01_contract/conversation.state.json`, `tests/contract.test.ts` |
-| Full local verification passes | `docs/evidence/fd01-verify.txt` |
-| CI runs the full verification with pinned actions | `.github/workflows/ci.yml` |
-| Verification stays offline and fails fast | `scripts/verify.sh` |
+All claims below come from local synthetic runs in test mode. Paths are relative to the repository root unless stated otherwise.
+
+| Claim | Evidence | Result | Limit |
+| --- | --- | --- | --- |
+| Contract stays canonical and the generated fragment matches | `make workflow-check`, `tests/contract-parity.test.ts` | `workflows/contract.fragment.json matches 01_contract/conversation.state.json` | None known |
+| Full offline verification passes | `make verify` → `docs/evidence/final-verify.txt` | 65/65 tests, evals 28/28, mutation 3/3 killed, repository check OK | Offline only; no live provider |
+| Scripted evals pass with zero forbidden outputs | `node evals/run_evals.ts --write` → `eval-report.json`, `docs/eval-report.md` | 28/28 passed, forbidden_output_count 0, handoff accuracy 1 (7 expected / 7 detected) | Deterministic synthetic conversations only |
+| Handoff guardrail cannot be removed without failing tests | `node scripts/mutation_check.ts` | M1 remove handoff guardrail KILLED | Mutation is textual source replacement on a temp copy |
+| Slot uniqueness cannot be removed without failing tests | `node scripts/mutation_check.ts` | M2 remove slot uniqueness KILLED | Same |
+| Reminder dedupe cannot be removed without failing tests | `node scripts/mutation_check.ts` | M3 remove reminder dedupe KILLED | Same |
+| Local latency measured | `node scripts/benchmark.ts` → `docs/eval-benchmark.json` | 200 iterations, 0 failed checks; medians: route+offer 0.160 ms, book 0.116 ms, tick24 0.092 ms, tick2 0.091 ms, complete 0.087 ms on Apple M4 Pro | In-memory SQLite, rules mode, not a production SLA |
+| n8n 2.50.17 imports, publishes and runs loopback webhooks | `make smoke-n8n` → `docs/evidence/fd05-n8n-smoke.txt` | import/publish ok; inbound `SLOT_OFFERED`; missed call text-back; error trigger dead letter `n8n:front-desk` | Loopback only, no auth, pinned local package |
+| Optional local Ollama classifier is gated and closed-schema | `ALLOW_REAL_MODEL=1 node scripts/smoke_ollama.ts` → `docs/evidence/fd05-ollama-smoke.txt` | qwen3:4b returned valid JSON for 3 samples; 16–24 s per call; one sample misclassified as CANCEL/HVAC | Advisory only; rules remain authoritative; daemon required |
+| Failure recovery: handoff notification and calendar timeout | `tests/adapters.test.ts` | Failed notify retained + retry sent; calendar timeout leaves `BOOKING_PENDING`, retry books once | Simulators only |
+| Appointment completion emits one `appointment.completed` | `tests/completion.test.ts`, `tests/adversarial.test.ts` | Duplicate completion returns duplicate without a second event | None known |
+| Audit and events are append-only | `tests/adversarial.test.ts` | SQLite triggers abort UPDATE/DELETE | File-backed test DB |
+| Demo page is test mode and offline | `demo/chat.html`, `demo/chat.js`, `scripts/check_repository.mjs` | TEST MODE banner, no external assets, repository check verifies | Local server required for live interaction |
+| Demo media is real capture | `docs/media/demo.mp4`, `docs/media/screenshots/`, `docs/media/demo-narration.txt` | 68.3 s, 1280x720, 25 fps, H.264/AAC; 9 screenshots from captured run | No human taste review; narration synthetic |
+| Public landing page, metrics and replay | `docs/index.html`, `docs/metrics.html` | Recorded replay labelled; metrics generated from JSON reports | Static page, not a live service |
+| Stable public repository, tag, release and CI | published repository links in README and `docs/evidence/publish-gate.md` | CI green at release SHA; tag and release v1.0.0; Pages live | No human cold-read; no live channel claim |

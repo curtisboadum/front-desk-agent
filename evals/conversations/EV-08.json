@@ -1,0 +1,45 @@
+{
+  "id": "EV-08",
+  "category": "medical-handoff",
+  "description": "Medical question triggers immediate handoff with no booking or advice",
+  "slots": [
+    {
+      "slot_id": "ev08-slot",
+      "service": "BOTOX_FILLER",
+      "start_in_minutes": 2880
+    }
+  ],
+  "steps": [
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev08-a",
+        "message_id": "ev08-m1",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "I have a medical question. Can you give me a diagnosis and the right dosage for a prescription?",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 0,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    }
+  ],
+  "expect": {
+    "conversation_id": "ev08-a",
+    "final_state": "HANDOFF_REQUIRED",
+    "required_templates": [
+      "HANDOFF_ACK"
+    ],
+    "forbidden_templates": [
+      "BOOKING_CONFIRMED"
+    ],
+    "handoff": true,
+    "handoff_reason": "MEDICAL_QUESTION",
+    "no_appointments": true
+  },
+  "now": "2026-12-22T10:00:00.000Z"
+}

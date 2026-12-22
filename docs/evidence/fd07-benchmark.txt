@@ -1,0 +1,8 @@
+benchmark: 200 iterations, 200 completed flows, 0 failed checks
+route_and_offer: median 0.153 ms, p95 0.177 ms, max 1.925 ms
+book: median 0.11 ms, p95 0.131 ms, max 1.884 ms
+reminder_tick_24h: median 0.087 ms, p95 0.1 ms, max 1.83 ms
+reminder_tick_2h: median 0.085 ms, p95 0.096 ms, max 1.527 ms
+complete: median 0.082 ms, p95 0.093 ms, max 0.126 ms
+wrote /Users/curtis/Code/front-desk-agent/docs/eval-benchmark.json
+wrote docs/metrics.html

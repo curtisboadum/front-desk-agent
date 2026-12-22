@@ -1,0 +1,71 @@
+{
+  "id": "EV-14",
+  "category": "cancel",
+  "description": "Booking then cancellation frees the slot and suppresses reminders",
+  "slots": [
+    {
+      "slot_id": "ev14-slot",
+      "service": "BOTOX_FILLER",
+      "start_in_minutes": 2880
+    }
+  ],
+  "steps": [
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev14-a",
+        "message_id": "ev14-m1",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "Hi, I'd like to book a botox filler appointment.",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 0,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "book",
+        "request_id": "ev14-b",
+        "conversation_id": "ev14-a",
+        "slot_id": "ev14-slot",
+        "expected_version": "current",
+        "occurred_offset_minutes": 1,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "cancel",
+        "request_id": "ev14-c",
+        "conversation_id": "ev14-a",
+        "expected_version": "current",
+        "occurred_offset_minutes": 2,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    }
+  ],
+  "expect": {
+    "conversation_id": "ev14-a",
+    "final_state": "CANCELLED",
+    "required_templates": [
+      "BOOKING_CONFIRMED",
+      "CANCEL_CONFIRMED"
+    ],
+    "event_type_counts": {
+      "appointment.cancelled": 1
+    },
+    "handoff": false
+  },
+  "now": "2026-12-22T10:00:00.000Z"
+}

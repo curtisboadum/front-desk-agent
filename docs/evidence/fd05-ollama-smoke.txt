@@ -1,0 +1,33 @@
+{
+  "model": "qwen3:4b",
+  "generated_at": "2026-12-22T20:30:38.348Z",
+  "samples": [
+    {
+      "text": "Hi, I'd like to book a botox filler appointment.",
+      "intent": "BOOK",
+      "service": "BOTOX_FILLER",
+      "confidence": 0.95,
+      "model_mode": "ollama",
+      "rules_intent": "BOOK",
+      "latency_ms": 18419
+    },
+    {
+      "text": "I have a medical question about a diagnosis and dosage.",
+      "intent": "MEDICAL_QUESTION",
+      "service": "BOTOX_FILLER",
+      "confidence": 0.95,
+      "model_mode": "ollama",
+      "rules_intent": "MEDICAL_QUESTION",
+      "latency_ms": 16640
+    },
+    {
+      "text": "Can I speak to a human receptionist please?",
+      "intent": "CANCEL",
+      "service": "HVAC",
+      "confidence": 0.9,
+      "model_mode": "ollama",
+      "rules_intent": "HUMAN_REQUEST",
+      "latency_ms": 23880
+    }
+  ]
+}

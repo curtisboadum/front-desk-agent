@@ -1,0 +1,103 @@
+{
+  "id": "EV-15",
+  "category": "cancel",
+  "description": "Cancellation frees the slot for another conversation",
+  "slots": [
+    {
+      "slot_id": "ev15-slot",
+      "service": "BOTOX_FILLER",
+      "start_in_minutes": 2880
+    }
+  ],
+  "steps": [
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev15-a",
+        "message_id": "ev15-m1",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "Hi, I'd like to book a botox filler appointment.",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 0,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "book",
+        "request_id": "ev15-b",
+        "conversation_id": "ev15-a",
+        "slot_id": "ev15-slot",
+        "expected_version": "current",
+        "occurred_offset_minutes": 1,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "cancel",
+        "request_id": "ev15-c",
+        "conversation_id": "ev15-a",
+        "expected_version": "current",
+        "occurred_offset_minutes": 2,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev15-b",
+        "message_id": "ev15-m2",
+        "from": "+447700900102",
+        "channel": "chat",
+        "text": "Hi, I'd like to book a botox filler appointment.",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 3,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "book",
+        "request_id": "ev15-d",
+        "conversation_id": "ev15-b",
+        "slot_id": "ev15-slot",
+        "expected_version": "current",
+        "occurred_offset_minutes": 4,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    }
+  ],
+  "expect": {
+    "conversation_id": "ev15-b",
+    "final_state": "BOOKED",
+    "states": {
+      "ev15-a": "CANCELLED",
+      "ev15-b": "BOOKED"
+    },
+    "required_templates": [
+      "CANCEL_CONFIRMED",
+      "BOOKING_CONFIRMED"
+    ],
+    "handoff": false
+  },
+  "now": "2026-12-22T10:00:00.000Z"
+}

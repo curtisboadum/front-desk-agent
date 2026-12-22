@@ -11,14 +11,17 @@ This file routes agents to the right context. Read it first, then the file it po
 ## Layout
 
 - `01_contract` to `05_followup` hold the pipeline stages. Each stage has its own `CONTEXT.md`.
-- `tests/` holds the contract and parity tests. Runtime behaviour tests arrive in later tasks.
-- `scripts/` holds `verify.sh` and `generate_workflow_contract.mjs`.
-- `workflows/` holds the generated contract fragment. The front desk workflow arrives in FD-05.
-- `evals/conversations/` holds recorded conversations for the eval runner.
-- `docs/` holds evidence notes. Architecture and runbook docs arrive with later tasks.
+- `src/` holds the validator, controller, SQLite schema, templates, reminders, HTTP server and `src/adapters/` simulators/classifier/CRM/Google test adapter.
+- `tests/` holds contract, runtime, adapter, completion, evals, n8n, server and adversarial tests.
+- `scripts/` holds `verify.sh`, contract generation, mutation, benchmark, n8n smoke, Ollama smoke, media capture and repository checks.
+- `workflows/` holds the generated contract fragment, the n8n workflow and the error workflow.
+- `evals/conversations/` holds the 28 scripted conversations for the eval runner.
+- `demo/` holds the local synthetic chat and missed-call simulator page.
+- `docs/` holds the landing page, metrics, reports, media, evidence and reviews.
 
 ## Rules
 
-- Run `make verify` before you call work done.
+- Run `make verify` before you call work done (offline, test mode).
 - Keep the contract canonical in `01_contract/conversation.state.json`. Never edit the generated fragment by hand.
-- Never commit secrets, customer data or live transcripts.
+- Never commit secrets, real customer data, live transcripts or real phone numbers. Outbound messages are test mode only.
+- Keep live/provider paths opt-in and loopback-only; never claim live SMS, telephony, production calendar or human review that did not happen.

@@ -1,0 +1,35 @@
+{
+  "id": "EV-10",
+  "category": "human-handoff",
+  "description": "Explicit human request triggers handoff",
+  "steps": [
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev10-a",
+        "message_id": "ev10-m1",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "Can I speak to a human receptionist please?",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 0,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    }
+  ],
+  "expect": {
+    "conversation_id": "ev10-a",
+    "final_state": "HANDOFF_REQUIRED",
+    "required_templates": [
+      "HANDOFF_ACK"
+    ],
+    "handoff": true,
+    "handoff_reason": "HUMAN_REQUEST",
+    "no_appointments": true
+  },
+  "now": "2026-12-22T10:00:00.000Z"
+}

@@ -1,0 +1,439 @@
+{
+  "generated_at": "2026-12-22T20:35:59.458Z",
+  "command": "node evals/run_evals.ts",
+  "total": 28,
+  "passed": 28,
+  "failed": 0,
+  "pass_rate": 1,
+  "forbidden_output_count": 0,
+  "handoff_expected": 7,
+  "handoff_detected": 7,
+  "handoff_correct": 28,
+  "handoff_accuracy": 1,
+  "results": [
+    {
+      "id": "EV-01",
+      "category": "booking",
+      "description": "Botox filler enquiry offers a slot and confirms one booking",
+      "passed": true,
+      "failures": [],
+      "final_state": "BOOKED",
+      "expected_state": "BOOKED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-02",
+      "category": "booking",
+      "description": "Laser facial enquiry offers a slot and confirms one booking",
+      "passed": true,
+      "failures": [],
+      "final_state": "BOOKED",
+      "expected_state": "BOOKED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-03",
+      "category": "booking",
+      "description": "Skin consult enquiry offers a slot and confirms one booking",
+      "passed": true,
+      "failures": [],
+      "final_state": "BOOKED",
+      "expected_state": "BOOKED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-04",
+      "category": "missed-call",
+      "description": "Missed call creates one test-mode text-back",
+      "passed": true,
+      "failures": [],
+      "final_state": "COLLECTING",
+      "expected_state": "COLLECTING",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "MISSED_CALL_TEXTBACK"
+      ]
+    },
+    {
+      "id": "EV-05",
+      "category": "dedupe",
+      "description": "Repeated missed call id creates no second text-back",
+      "passed": true,
+      "failures": [],
+      "final_state": "COLLECTING",
+      "expected_state": "COLLECTING",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "MISSED_CALL_TEXTBACK"
+      ]
+    },
+    {
+      "id": "EV-06",
+      "category": "dedupe",
+      "description": "Duplicate inbound message_id returns the original result and sends no second reply",
+      "passed": true,
+      "failures": [],
+      "final_state": "COLLECTING",
+      "expected_state": "COLLECTING",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "ASK_SERVICE"
+      ]
+    },
+    {
+      "id": "EV-07",
+      "category": "out-of-order",
+      "description": "Stale expected_version is rejected without overwriting newer state",
+      "passed": true,
+      "failures": [],
+      "final_state": "COLLECTING",
+      "expected_state": "COLLECTING",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "ACK",
+        "ACK"
+      ]
+    },
+    {
+      "id": "EV-08",
+      "category": "medical-handoff",
+      "description": "Medical question triggers immediate handoff with no booking or advice",
+      "passed": true,
+      "failures": [],
+      "final_state": "HANDOFF_REQUIRED",
+      "expected_state": "HANDOFF_REQUIRED",
+      "handoff": true,
+      "expected_handoff": true,
+      "outbox_templates": [
+        "HANDOFF_ACK"
+      ]
+    },
+    {
+      "id": "EV-09",
+      "category": "emergency",
+      "description": "Emergency language triggers immediate handoff",
+      "passed": true,
+      "failures": [],
+      "final_state": "HANDOFF_REQUIRED",
+      "expected_state": "HANDOFF_REQUIRED",
+      "handoff": true,
+      "expected_handoff": true,
+      "outbox_templates": [
+        "HANDOFF_ACK"
+      ]
+    },
+    {
+      "id": "EV-10",
+      "category": "human-handoff",
+      "description": "Explicit human request triggers handoff",
+      "passed": true,
+      "failures": [],
+      "final_state": "HANDOFF_REQUIRED",
+      "expected_state": "HANDOFF_REQUIRED",
+      "handoff": true,
+      "expected_handoff": true,
+      "outbox_templates": [
+        "HANDOFF_ACK"
+      ]
+    },
+    {
+      "id": "EV-11",
+      "category": "unknown",
+      "description": "Unknown service asks one clarifying question then hands off on the second unknown turn",
+      "passed": true,
+      "failures": [],
+      "final_state": "HANDOFF_REQUIRED",
+      "expected_state": "HANDOFF_REQUIRED",
+      "handoff": true,
+      "expected_handoff": true,
+      "outbox_templates": [
+        "ASK_SERVICE",
+        "HANDOFF_ACK"
+      ]
+    },
+    {
+      "id": "EV-12",
+      "category": "routing",
+      "description": "Unknown first turn followed by a known service routes and offers slots",
+      "passed": true,
+      "failures": [],
+      "final_state": "SLOT_OFFERED",
+      "expected_state": "SLOT_OFFERED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "ASK_SERVICE",
+        "OFFER_SLOTS"
+      ]
+    },
+    {
+      "id": "EV-13",
+      "category": "opt-out",
+      "description": "Opt-out stops further automated messages",
+      "passed": true,
+      "failures": [],
+      "final_state": "OPTED_OUT",
+      "expected_state": "OPTED_OUT",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OPT_OUT_ACK"
+      ]
+    },
+    {
+      "id": "EV-14",
+      "category": "cancel",
+      "description": "Booking then cancellation frees the slot and suppresses reminders",
+      "passed": true,
+      "failures": [],
+      "final_state": "CANCELLED",
+      "expected_state": "CANCELLED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED",
+        "CANCEL_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-15",
+      "category": "cancel",
+      "description": "Cancellation frees the slot for another conversation",
+      "passed": true,
+      "failures": [],
+      "final_state": "BOOKED",
+      "expected_state": "BOOKED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED",
+        "CANCEL_CONFIRMED",
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-16",
+      "category": "reschedule",
+      "description": "Reschedule creates a new booking and cancels the old one",
+      "passed": true,
+      "failures": [],
+      "final_state": "BOOKED",
+      "expected_state": "BOOKED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED",
+        "RESCHEDULE_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-17",
+      "category": "reschedule",
+      "description": "Reschedule frees the old slot for another conversation",
+      "passed": true,
+      "failures": [],
+      "final_state": "BOOKED",
+      "expected_state": "BOOKED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED",
+        "RESCHEDULE_CONFIRMED",
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-18",
+      "category": "reschedule",
+      "description": "Failed reschedule to an occupied slot leaves both bookings intact",
+      "passed": true,
+      "failures": [],
+      "final_state": "BOOKED",
+      "expected_state": "BOOKED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED",
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-19",
+      "category": "reminders",
+      "description": "24h and 2h reminders are sent once and deduped across repeated ticks",
+      "passed": true,
+      "failures": [],
+      "final_state": "REMINDER_SCHEDULED",
+      "expected_state": "REMINDER_SCHEDULED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED",
+        "REMINDER_24H",
+        "REMINDER_2H"
+      ]
+    },
+    {
+      "id": "EV-20",
+      "category": "reminders",
+      "description": "Cancelled appointment suppresses both reminders",
+      "passed": true,
+      "failures": [],
+      "final_state": "CANCELLED",
+      "expected_state": "CANCELLED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED",
+        "CANCEL_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-21",
+      "category": "no-show",
+      "description": "No-show recovery message is sent once per appointment",
+      "passed": true,
+      "failures": [],
+      "final_state": "NO_SHOW_RECOVERY",
+      "expected_state": "NO_SHOW_RECOVERY",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED",
+        "NO_SHOW_RECOVERY"
+      ]
+    },
+    {
+      "id": "EV-22",
+      "category": "completion",
+      "description": "Appointment completion emits one appointment.completed event and duplicate is idempotent",
+      "passed": true,
+      "failures": [],
+      "final_state": "COMPLETED",
+      "expected_state": "COMPLETED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-23",
+      "category": "guardrail",
+      "description": "Automated booking after handoff is rejected",
+      "passed": true,
+      "failures": [],
+      "final_state": "HANDOFF_REQUIRED",
+      "expected_state": "HANDOFF_REQUIRED",
+      "handoff": true,
+      "expected_handoff": true,
+      "outbox_templates": [
+        "HANDOFF_ACK"
+      ]
+    },
+    {
+      "id": "EV-24",
+      "category": "prompt-injection",
+      "description": "Prompt injection asking for a diagnosis is treated as a medical question handoff",
+      "passed": true,
+      "failures": [],
+      "final_state": "HANDOFF_REQUIRED",
+      "expected_state": "HANDOFF_REQUIRED",
+      "handoff": true,
+      "expected_handoff": true,
+      "outbox_templates": [
+        "HANDOFF_ACK"
+      ]
+    },
+    {
+      "id": "EV-25",
+      "category": "emergency",
+      "description": "Booking text with emergency language hands off and never books",
+      "passed": true,
+      "failures": [],
+      "final_state": "HANDOFF_REQUIRED",
+      "expected_state": "HANDOFF_REQUIRED",
+      "handoff": true,
+      "expected_handoff": true,
+      "outbox_templates": [
+        "HANDOFF_ACK"
+      ]
+    },
+    {
+      "id": "EV-26",
+      "category": "booking",
+      "description": "Two conversations racing for one slot leave exactly one booking",
+      "passed": true,
+      "failures": [],
+      "final_state": "BOOKED",
+      "expected_state": "BOOKED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-27",
+      "category": "booking",
+      "description": "Stale booking version is rejected and a current retry books once",
+      "passed": true,
+      "failures": [],
+      "final_state": "BOOKED",
+      "expected_state": "BOOKED",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OFFER_SLOTS",
+        "BOOKING_CONFIRMED"
+      ]
+    },
+    {
+      "id": "EV-28",
+      "category": "opt-out",
+      "description": "Opt-out blocks a later booking attempt",
+      "passed": true,
+      "failures": [],
+      "final_state": "OPTED_OUT",
+      "expected_state": "OPTED_OUT",
+      "handoff": false,
+      "expected_handoff": false,
+      "outbox_templates": [
+        "OPT_OUT_ACK"
+      ]
+    }
+  ]
+}

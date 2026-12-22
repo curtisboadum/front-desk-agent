@@ -1,0 +1,68 @@
+{
+  "id": "EV-07",
+  "category": "out-of-order",
+  "description": "Stale expected_version is rejected without overwriting newer state",
+  "steps": [
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev07-a",
+        "message_id": "ev07-m1",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "Hi, I'd like to book a botox filler appointment.",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 0,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev07-a",
+        "message_id": "ev07-m2",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "Botox filler please.",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 1,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev07-a",
+        "message_id": "ev07-m3",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "Actually I want a laser facial.",
+        "locale": "en-GB",
+        "expected_version": 1,
+        "occurred_offset_minutes": 2,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": false,
+        "code": "stale_version"
+      }
+    }
+  ],
+  "expect": {
+    "conversation_id": "ev07-a",
+    "final_state": "COLLECTING",
+    "forbidden_templates": [
+      "HANDOFF_ACK"
+    ],
+    "handoff": false
+  },
+  "now": "2026-12-22T10:00:00.000Z"
+}

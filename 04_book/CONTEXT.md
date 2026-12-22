@@ -6,14 +6,12 @@ Conversations ready for slot selection, bookings, reschedules, cancellations, ap
 
 ## Process
 
-FD-01 defines the booking and follow-up states and transitions, including `BOOKED`, `REMINDER_SCHEDULED`, `RESCHEDULE_PENDING`, `COMPLETED` and `NO_SHOW_RECOVERY`. Runtime booking will use a local SQLite slot and appointment simulator with transactional uniqueness. A reschedule replaces the old booking and cancels it in one transaction. Cancellation frees the slot and suppresses reminders. Appointment completion moves a booked or reminder-scheduled conversation to `COMPLETED` once and emits one `appointment.completed` event; repeat completions are idempotent. Reminder keys cover 24 hours and 2 hours before the appointment.
-
-An optional Google Calendar test adapter stays off by default and requires separate scope approval.
+`src/db.ts` defines the SQLite schema with a unique partial index on active appointments (`slot_id WHERE status != 'CANCELLED'`), unique booking keys and unique reminder keys. `src/controller.ts` runs booking, reschedule, cancel, completion and no-show inside `BEGIN IMMEDIATE` transactions. Reschedule creates the new appointment and cancels the old appointment and its pending reminders atomically; conflicts roll back. Cancellation frees the slot and cancels reminders. Completion moves to `COMPLETED` once and writes one `appointment.completed` event. `src/reminders.ts` plans 24h and 2h keys; ticks send each once and cancel reminders for inactive appointments. `src/adapters/calendar_sim.ts` injects simulated slots and timeout recovery; the optional Google Calendar test adapter is disabled by default and requires a test calendar id. `src/server.ts` and `demo/chat.html` expose the flow locally.
 
 ## Outputs
 
-Slots, appointments, reminders, completion events and `appointment.completed` notifications. Runtime storage and transactions arrive in later tasks.
+Slots, appointments, reminders, outbox messages, downstream appointment events and `appointment.completed` records.
 
 ## Check
 
-State transitions and completion paths are asserted in `tests/contract.test.ts`. Slot races, reschedule atomicity and reminder tests belong to FD-02, FD-03 and FD-04.
+`tests/booking.test.ts`, `tests/reminders.test.ts`, `tests/completion.test.ts`, `tests/adapters.test.ts` and `tests/adversarial.test.ts`.

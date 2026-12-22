@@ -1,0 +1,11 @@
+FD-05 n8n smoke: controller 127.0.0.1:15900, n8n 127.0.0.1:15930, package n8n@2.50.17
+controller ready at http://127.0.0.1:15900 (test mode, demo slots seeded)
+n8n import error workflow: ok
+n8n import main workflow: ok
+n8n publish error workflow: ok
+n8n publish main workflow: ok
+n8n ready
+inbound webhook via n8n: state=SLOT_OFFERED version=1
+missed-call webhook via n8n: conversation=conv-call-smoke-call-1797971373997 template=MISSED_CALL_TEXTBACK
+error trigger dead letter: source=n8n:front-desk
+PASS: n8n import, publish, readiness, inbound webhook, missed-call webhook, error trigger dead letter

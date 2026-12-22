@@ -6,14 +6,12 @@ Completed, cancelled, no-show and handoff events from the conversation controlle
 
 ## Process
 
-The contract defines `appointment_completed` and `no_show_marked`. Runtime follow-up will publish the downstream events `appointment.booked`, `appointment.rescheduled`, `appointment.cancelled`, `appointment.completed` and `appointment.no_show`, create one recovery message for a no-show, stop automation after handoff or opt-out, and log appointments to a local CRM sink with an optional signed Follow-up Desk loopback sync. Handoff tickets retain the reason, redacted summary, priority and notification outbox entry.
-
-No live SMS, telephony, WhatsApp, vendor CRM or real customer data is in scope.
+The controller publishes `appointment.booked`, `appointment.rescheduled`, `appointment.cancelled`, `appointment.completed` and `appointment.no_show` into the append-only `events` table (one unique event per appointment transition). No-show creates one `NO_SHOW_RECOVERY` outbox message per appointment. Handoff tickets retain reason, priority, redacted summary, status and a notification outbox row with retry when delivery fails. `src/adapters/crm_sync.ts` signs exact event bodies with HMAC-SHA256 and defaults to dry-run; sending only happens to an explicit loopback endpoint when enabled. Opt-out and handoff stop automation. No live SMS, telephony, WhatsApp, vendor CRM or real customer data is used.
 
 ## Outputs
 
-Recovery messages, CRM events, handoff tickets and notification outbox entries. Runtime modules arrive in later tasks.
+Recovery messages, downstream events, handoff tickets, handoff notification rows, dead letters and signed CRM dry-run/loopback payloads.
 
 ## Check
 
-Contract states, events and guardrails are asserted in `tests/contract.test.ts`. No-show dedupe, CRM sync and handoff tests belong to FD-02 and later tasks.
+`tests/completion.test.ts`, `tests/reminders.test.ts`, `tests/crm-sync.test.ts`, `tests/adapters.test.ts` and `tests/adversarial.test.ts`.

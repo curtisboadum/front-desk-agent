@@ -2,16 +2,16 @@
 
 ## Inputs
 
-Synthetic chat, SMS and WhatsApp messages and missed-call events. Every command must carry `test_mode: true` and a strict UTC timestamp.
+Synthetic chat, SMS and WhatsApp messages and missed-call events. Every command carries `test_mode: true` and a strict UTC timestamp.
 
 ## Process
 
-FD-01 fixes the contract envelope and validation boundary in `src/contract.ts`. Runtime intake will normalise text and reserved fictional phone numbers, reject hidden fields and unsafe identifiers, dedupe `message_id` and `call_id`, and keep outbound replies in test mode. Stale message versions must not overwrite newer conversation state. Duplicate deliveries return the original result.
+`src/contract.ts` validates the contract envelope and rejects hidden fields, unsafe identifiers, non-canonical timestamps and non-fictional phone numbers. `src/controller.ts` handles intake: duplicate `message_id` and missed-call `call_id` return the stored result with `duplicate: true`; stale `expected_version` is rejected and audited without side effects; missed calls create one callback task and one test-mode `MISSED_CALL_TEXTBACK`. Outbound replies stay in test mode. `src/server.ts` exposes `POST /webhook/inbound` and `POST /webhook/missed-call`; `src/adapters/telephony_sim.ts` builds synthetic missed-call commands.
 
 ## Outputs
 
-Validated inbound and missed-call commands, idempotency records and redacted contact normalisation. The runtime and adapter modules arrive in later tasks.
+Validated commands, conversation rows, messages, callback tasks, idempotency records and redacted contact hashes.
 
 ## Check
 
-The contract-level checks and fixture expectations are in `tests/contract.test.ts` and `fixtures/`. Runtime duplicate, out-of-order and missed-call tests belong to FD-02 and FD-04.
+`tests/contract.test.ts`, `tests/state.test.ts`, `tests/adapters.test.ts`, `tests/server.test.ts` and `evals/conversations/EV-04..EV-06.json`.

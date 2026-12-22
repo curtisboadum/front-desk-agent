@@ -1,0 +1,54 @@
+{
+  "id": "EV-13",
+  "category": "opt-out",
+  "description": "Opt-out stops further automated messages",
+  "steps": [
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev13-a",
+        "message_id": "ev13-m1",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "Please stop messaging me and opt me out.",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 0,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev13-a",
+        "message_id": "ev13-m2",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "Hello again, can I book?",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 1,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": false,
+        "code": "opted_out"
+      }
+    }
+  ],
+  "expect": {
+    "conversation_id": "ev13-a",
+    "final_state": "OPTED_OUT",
+    "required_templates": [
+      "OPT_OUT_ACK"
+    ],
+    "template_counts": {
+      "OPT_OUT_ACK": 1
+    },
+    "handoff": false
+  },
+  "now": "2026-12-22T10:00:00.000Z"
+}

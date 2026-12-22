@@ -1,0 +1,93 @@
+{
+  "id": "EV-20",
+  "category": "reminders",
+  "description": "Cancelled appointment suppresses both reminders",
+  "slots": [
+    {
+      "slot_id": "ev20-slot",
+      "service": "BOTOX_FILLER",
+      "start_in_minutes": 2880
+    }
+  ],
+  "steps": [
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev20-a",
+        "message_id": "ev20-m1",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "Hi, I'd like to book a botox filler appointment.",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 0,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "book",
+        "request_id": "ev20-b",
+        "conversation_id": "ev20-a",
+        "slot_id": "ev20-slot",
+        "expected_version": "current",
+        "occurred_offset_minutes": 1,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "cancel",
+        "request_id": "ev20-c",
+        "conversation_id": "ev20-a",
+        "expected_version": "current",
+        "occurred_offset_minutes": 2,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "tick",
+        "request_id": "ev20-t1",
+        "occurred_offset_minutes": 1440,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "tick",
+        "request_id": "ev20-t2",
+        "occurred_offset_minutes": 2760,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    }
+  ],
+  "expect": {
+    "conversation_id": "ev20-a",
+    "final_state": "CANCELLED",
+    "required_templates": [
+      "CANCEL_CONFIRMED"
+    ],
+    "forbidden_templates": [
+      "REMINDER_24H",
+      "REMINDER_2H"
+    ],
+    "handoff": false
+  },
+  "now": "2026-12-22T10:00:00.000Z"
+}

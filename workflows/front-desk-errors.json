@@ -1,0 +1,44 @@
+{
+  "id": "fdErr0000001",
+  "name": "Front Desk Agent - Workflow Errors",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "fdErrorTrigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:15900/api/dead-letter",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ source: 'n8n:front-desk', message: ($json.execution && $json.execution.error && $json.execution.error.message) ? $json.execution.error.message : 'workflow error', payload: { execution_id: $json.execution ? $json.execution.id : null, workflow_id: $json.workflow ? $json.workflow.id : null } }) }}",
+        "options": { "timeout": 60000 }
+      },
+      "id": "fdReportError",
+      "name": "Controller - dead letter",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 0]
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [[{ "node": "Controller - dead letter", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "timezone": "UTC"
+  },
+  "pinData": {},
+  "tags": []
+}

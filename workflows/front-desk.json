@@ -1,0 +1,187 @@
+{
+  "id": "fdMain000001",
+  "name": "Front Desk Agent - Local Webhooks",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fd-inbound",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "fdWebhookInbound",
+      "name": "Webhook - inbound message",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [-360, -160],
+      "webhookId": "fdInboundHook01"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:15900/webhook/inbound",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": { "timeout": 60000 }
+      },
+      "id": "fdForwardInbound",
+      "name": "Controller - inbound",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-100, -160]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "fdRespondInbound",
+      "name": "Respond - inbound",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [180, -160]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fd-missed-call",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "fdWebhookMissed",
+      "name": "Webhook - missed call",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [-360, 60],
+      "webhookId": "fdMissedHook001"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:15900/webhook/missed-call",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": { "timeout": 60000 }
+      },
+      "id": "fdForwardMissed",
+      "name": "Controller - missed call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-100, 60]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "fdRespondMissed",
+      "name": "Respond - missed call",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [180, 60]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "fdScheduleReminder",
+      "name": "Schedule - reminder tick",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-360, 280]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:15900/webhook/tick",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ kind: 'tick', request_id: 'n8n-tick-' + $now.toMillis(), occurred_at: $now.toISO(), test_mode: true }) }}",
+        "options": { "timeout": 60000 }
+      },
+      "id": "fdForwardTick",
+      "name": "Controller - reminder tick",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-80, 280]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "fdScheduleHandoffs",
+      "name": "Schedule - handoff notifications",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-360, 480]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:15900/api/handoffs/notify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ source: 'n8n-schedule' }) }}",
+        "options": { "timeout": 60000 }
+      },
+      "id": "fdNotifyHandoffs",
+      "name": "Controller - notify handoff outbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-80, 480]
+    }
+  ],
+  "connections": {
+    "Webhook - inbound message": {
+      "main": [[{ "node": "Controller - inbound", "type": "main", "index": 0 }]]
+    },
+    "Controller - inbound": {
+      "main": [[{ "node": "Respond - inbound", "type": "main", "index": 0 }]]
+    },
+    "Webhook - missed call": {
+      "main": [[{ "node": "Controller - missed call", "type": "main", "index": 0 }]]
+    },
+    "Controller - missed call": {
+      "main": [[{ "node": "Respond - missed call", "type": "main", "index": 0 }]]
+    },
+    "Schedule - reminder tick": {
+      "main": [[{ "node": "Controller - reminder tick", "type": "main", "index": 0 }]]
+    },
+    "Schedule - handoff notifications": {
+      "main": [[{ "node": "Controller - notify handoff outbox", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": false,
+    "timezone": "UTC",
+    "errorWorkflow": "fdErr0000001"
+  },
+  "pinData": {},
+  "meta": {
+    "contractSha256": "439a7f8ac55dc6569b962d786bda7d5a8c3e73222feaccbc84caa2e10c773e62",
+    "controllerBaseUrl": "http://127.0.0.1:15900"
+  },
+  "tags": []
+}

@@ -1,0 +1,109 @@
+{
+  "id": "EV-18",
+  "category": "reschedule",
+  "description": "Failed reschedule to an occupied slot leaves both bookings intact",
+  "slots": [
+    {
+      "slot_id": "ev18-a",
+      "service": "BOTOX_FILLER",
+      "start_in_minutes": 2880
+    },
+    {
+      "slot_id": "ev18-b",
+      "service": "BOTOX_FILLER",
+      "start_in_minutes": 4320
+    }
+  ],
+  "steps": [
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev18-c1",
+        "message_id": "ev18-m1",
+        "from": "+447700900101",
+        "channel": "chat",
+        "text": "Hi, I'd like to book a botox filler appointment.",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 0,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "book",
+        "request_id": "ev18-b1",
+        "conversation_id": "ev18-c1",
+        "slot_id": "ev18-a",
+        "expected_version": "current",
+        "occurred_offset_minutes": 1,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "inbound",
+        "conversation_id": "ev18-c2",
+        "message_id": "ev18-m2",
+        "from": "+447700900102",
+        "channel": "chat",
+        "text": "Hi, I'd like to book a botox filler appointment.",
+        "locale": "en-GB",
+        "expected_version": "current",
+        "occurred_offset_minutes": 2,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "book",
+        "request_id": "ev18-b2",
+        "conversation_id": "ev18-c2",
+        "slot_id": "ev18-b",
+        "expected_version": "current",
+        "occurred_offset_minutes": 3,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "command": {
+        "kind": "reschedule",
+        "request_id": "ev18-r",
+        "conversation_id": "ev18-c1",
+        "slot_id": "ev18-b",
+        "expected_version": "current",
+        "occurred_offset_minutes": 4,
+        "test_mode": true
+      },
+      "expect": {
+        "ok": false,
+        "code": "slot_unavailable"
+      }
+    }
+  ],
+  "expect": {
+    "conversation_id": "ev18-c1",
+    "final_state": "BOOKED",
+    "states": {
+      "ev18-c1": "BOOKED",
+      "ev18-c2": "BOOKED"
+    },
+    "template_counts": {
+      "BOOKING_CONFIRMED": 2
+    },
+    "handoff": false
+  },
+  "now": "2026-12-22T10:00:00.000Z"
+}

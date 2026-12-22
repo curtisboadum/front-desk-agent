@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Front Desk Agent · Local Demo (Test Mode)</title>
+  <style>
+    :root {
+      --paper: #f4f1e8;
+      --card: #fffdf8;
+      --ink: #17211d;
+      --muted: #5c6a62;
+      --line: #d8d3c4;
+      --accent: #0f6b5c;
+      --accent-soft: #ddefe9;
+      --warn: #b0472f;
+      --warn-soft: #f8e1da;
+      --amber: #8a6420;
+      --amber-soft: #f6ecd3;
+      --shadow: 0 1px 2px rgba(23, 33, 29, 0.06), 0 10px 30px rgba(23, 33, 29, 0.06);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 22px 22px 48px; }
+    header.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .brand h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -0.02em; font-size: 30px; margin: 0; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; border: 1px solid transparent; }
+    .pill.test { background: var(--amber-soft); color: var(--amber); border-color: #e5d3a8; }
+    .pill.mode { background: var(--accent-soft); color: var(--accent); border-color: #bedcd2; }
+    .pill.ghost { background: transparent; border-color: var(--line); color: var(--muted); }
+    .notice { margin: 14px 0 20px; padding: 10px 14px; border-radius: 10px; background: #efe9db; color: #574c39; font-size: 13px; }
+    .layout { display: grid; grid-template-columns: minmax(340px, 1.35fr) minmax(260px, 0.85fr) minmax(320px, 1.1fr); gap: 18px; align-items: start; }
+    @media (max-width: 1120px) { .layout { grid-template-columns: 1fr 1fr; } .panel.state { grid-column: 1 / -1; } }
+    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } .panel.state { grid-column: auto; } .panel.chat, .panel.actions, .panel.state { max-height: none; } }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .panel.chat, .panel.actions, .panel.state { max-height: calc(100vh - 225px); display: flex; flex-direction: column; }
+    .panel .body { overflow-y: auto; flex: 1; }
+    .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 0; padding: 12px 16px 8px; font-weight: 700; }
+    .panel .body { padding: 0 16px 12px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row.between { justify-content: space-between; }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); flex: 1; min-width: 110px; }
+    input[type="text"], select {
+      width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font: inherit; color: var(--ink); background: #fff;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    button { font: inherit; cursor: pointer; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 11px; transition: background 120ms ease, border-color 120ms ease, transform 60ms ease; }
+    button:hover { background: #f7f4ea; }
+    button:active { transform: translateY(1px); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    button.primary:hover { background: #0c5a4d; }
+    button.soft { background: var(--accent-soft); border-color: #c4ded6; color: #0b4f43; }
+    button.warn { background: var(--warn-soft); border-color: #eac4b8; color: var(--warn); }
+    button.small { padding: 5px 9px; font-size: 12.5px; border-radius: 8px; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { border-radius: 999px; padding: 5px 10px; font-size: 12.5px; background: #f2eee2; border: 1px solid #dfd8c6; color: #413a2c; }
+    .chip:hover { background: #ebe5d3; }
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .messages { min-height: 190px; max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 11px; background: #fbf8f0; }
+    .bubble { max-width: 88%; border-radius: 12px; padding: 9px 12px; font-size: 14px; position: relative; }
+    .bubble.patient { align-self: flex-end; background: #e5efe9; border: 1px solid #c9dfd3; border-bottom-right-radius: 4px; }
+    .bubble.agent { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; padding-top: 22px; }
+    .bubble.agent .tpl { position: absolute; top: 6px; left: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; letter-spacing: 0.04em; color: var(--accent); background: var(--accent-soft); padding: 1px 6px; border-radius: 999px; }
+    .bubble.system { align-self: center; background: transparent; color: var(--muted); font-size: 12px; border: 1px dashed var(--line); }
+    .composer { display: flex; gap: 8px; margin-top: 10px; }
+    .composer input { flex: 1; }
+    .kv { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #e6e0d2; font-size: 13.5px; }
+    .kv:last-child { border-bottom: 0; }
+    .kv .k { color: var(--muted); }
+    .kv .v { font-weight: 600; text-align: right; word-break: break-word; }
+    .state-badge { display: inline-block; border-radius: 8px; padding: 4px 9px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; background: #ece8dc; color: #3a3324; }
+    .state-badge.handoff { background: var(--warn-soft); color: var(--warn); }
+    .state-badge.booked { background: var(--accent-soft); color: #0b4f43; }
+    .state-badge.opted { background: #e7e3ea; color: #4c3f5a; }
+    .list { display: flex; flex-direction: column; gap: 6px; }
+    .item { border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; background: #fff; font-size: 12.5px; }
+    .item .head { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 3px; }
+    .item .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--accent); }
+    .item .muted { color: var(--muted); font-size: 12px; }
+    .slot-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .slot-item .when { font-weight: 600; }
+    .slot-item .sub { color: var(--muted); font-size: 12px; }
+    .empty { color: var(--muted); font-size: 13px; padding: 6px 0; }
+    .audit { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+    .audit div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #e9e3d5; padding: 3px 0; }
+    .actions .group { margin-bottom: 10px; }
+    .actions .group:last-child { margin-bottom: 0; }
+    .actions .group h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin: 0 0 7px; }
+    footer { margin-top: 22px; color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #17211d; color: #fff; padding: 9px 14px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 160ms ease; max-width: 90vw; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Front Desk Agent</h1>
+      <p>After-hours receptionist &amp; booking recovery · local synthetic demo</p>
+    </div>
+    <div class="pills">
+      <span class="pill test">TEST MODE · SYNTHETIC DATA</span>
+      <span class="pill mode">SIMULATORS ONLY</span>
+      <span class="pill ghost" id="mode-pill">local</span>
+    </div>
+  </header>
+
+  <div class="notice">Every message, call and calendar slot here is synthetic. Outbound messages go to a local test inbox, never to a real phone, patient or calendar.</div>
+
+  <main class="layout">
+    <section class="panel chat" aria-label="Synthetic conversation">
+      <h2>Conversation</h2>
+      <div class="body">
+        <div class="meta">
+          <label class="field">Conversation id
+            <input type="text" id="conversation-id" value="demo-conv-1" spellcheck="false" />
+          </label>
+          <label class="field">Synthetic phone
+            <select id="phone">
+              <option value="+447700900101">+44 7700 900101</option>
+              <option value="+447700900102">+44 7700 900102</option>
+              <option value="+447700900103">+44 7700 900103</option>
+            </select>
+          </label>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <form class="composer" id="composer">
+          <input type="text" id="message-input" placeholder="Write a synthetic inbound message…" autocomplete="off" />
+          <button class="primary" type="submit">Send</button>
+        </form>
+        <div class="chips" aria-label="Scenario shortcuts">
+          <button class="chip" data-scenario="book-botox" type="button">Book botox filler</button>
+          <button class="chip" data-scenario="book-laser" type="button">Laser facial</button>
+          <button class="chip" data-scenario="book-skin" type="button">Skin consult</button>
+          <button class="chip" data-scenario="medical" type="button">Medical question</button>
+          <button class="chip" data-scenario="emergency" type="button">Emergency</button>
+          <button class="chip" data-scenario="human" type="button">Talk to a human</button>
+          <button class="chip" data-scenario="unknown" type="button">Unknown ×2</button>
+          <button class="chip" data-scenario="optout" type="button">Opt out</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel actions" aria-label="Simulator actions">
+      <h2>Simulators</h2>
+      <div class="body">
+        <div class="group">
+          <h3>Missed call</h3>
+          <div class="row">
+            <select id="missed-service" aria-label="Missed call service hint">
+              <option value="BOTOX_FILLER">BOTOX_FILLER</option>
+              <option value="LASER_FACIAL">LASER_FACIAL</option>
+              <option value="SKIN_CONSULT">SKIN_CONSULT</option>
+              <option value="PLUMBING">PLUMBING</option>
+              <option value="UNKNOWN">UNKNOWN</option>
+            </select>
+            <button class="soft" id="missed-call" type="button">Simulate</button>
+          </div>
+        </div>
+        <div class="group">
+          <h3>Available slots</h3>
+          <div class="list" id="slots"></div>
+        </div>
+        <div class="group">
+          <h3>Appointment lifecycle</h3>
+          <div class="chips">
+            <button class="chip" id="reschedule" type="button">Reschedule</button>
+            <button class="chip" id="cancel" type="button">Cancel</button>
+            <button class="chip" id="no-show" type="button">Mark no-show</button>
+            <button class="chip" id="complete" type="button">Complete</button>
+          </div>
+          <div class="chips">
+            <button class="chip" id="tick-24h" type="button">Tick 24h before</button>
+            <button class="chip" id="tick-2h" type="button">Tick 2h before</button>
+            <button class="chip" id="new-conversation" type="button">New conversation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel state" aria-label="Live state and audit">
+      <h2>Live state</h2>
+      <div class="body">
+        <div id="state-summary" class="list"></div>
+        <div class="group" style="margin-top:14px">
+          <h3 style="font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 7px">Test inbox (outbox)</h3>
+          <div class="list" id="outbox"></div>
+        </div>
+        <div class="group" style="margin-top:14px">
+          <h3 style="font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 7px">Handoffs</h3>
+          <div class="list" id="handoffs"></div>
+        </div>
+        <div class="group" style="margin-top:14px">
+          <h3 style="font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 7px">Audit trail</h3>
+          <div class="audit" id="audit"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Local SQLite state · every outbound message is test mode · no live telephony, SMS, WhatsApp or calendar.</span>
+    <span>Front Desk Agent · synthetic demo</span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="./chat.js"></script>
+</body>
+</html>

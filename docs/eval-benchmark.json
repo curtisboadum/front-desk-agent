@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-22T20:35:59.333Z",
+  "command": "node scripts/benchmark.ts",
+  "mode": "rules",
+  "storage": "SQLite in-memory (node:sqlite)",
+  "iterations": 200,
+  "warmup": 10,
+  "completed_iterations": 200,
+  "failed_checks": 0,
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu_model": "Apple M4 Pro",
+    "cpu_count": 14,
+    "total_memory_gb": 25.8,
+    "date": "2026-12-22"
+  },
+  "operations": {
+    "route_and_offer": {
+      "count": 200,
+      "mean_ms": 0.172,
+      "median_ms": 0.153,
+      "p95_ms": 0.177,
+      "max_ms": 1.925
+    },
+    "book": {
+      "count": 200,
+      "mean_ms": 0.129,
+      "median_ms": 0.11,
+      "p95_ms": 0.131,
+      "max_ms": 1.884
+    },
+    "reminder_tick_24h": {
+      "count": 200,
+      "mean_ms": 0.105,
+      "median_ms": 0.087,
+      "p95_ms": 0.1,
+      "max_ms": 1.83
+    },
+    "reminder_tick_2h": {
+      "count": 200,
+      "mean_ms": 0.093,
+      "median_ms": 0.085,
+      "p95_ms": 0.096,
+      "max_ms": 1.527
+    },
+    "complete": {
+      "count": 200,
+      "mean_ms": 0.082,
+      "median_ms": 0.082,
+      "p95_ms": 0.093,
+      "max_ms": 0.126
+    }
+  }
+}
