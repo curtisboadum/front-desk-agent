@@ -54,7 +54,7 @@ A local-first after-hours front desk for missed calls, service routing, appointm
 | `make smoke-n8n` | Imports/publishes workflows into pinned `n8n@2.50.17` and runs the loopback smoke |
 | `make smoke-ollama` | Opt-in local `qwen3:4b` closed-schema smoke (`ALLOW_REAL_MODEL=1`) |
 
-Requirements: Node 26 (built-ins only; no install step). macOS may need `DEVELOPER_DIR=/Library/Developer/CommandLineTools` for `git`/`make`.
+Requirements: Node 26 (built-ins only; no install step). `npm run verify`, `npm run demo`, `npm run evals`, `npm run benchmark`, `npm run mutate`, `npm run smoke:n8n` and `npm run smoke:ollama` mirror the Make targets. macOS may need `DEVELOPER_DIR=/Library/Developer/CommandLineTools` for `git`/`make`.
 
 ## Documentation
 
@@ -64,6 +64,7 @@ Requirements: Node 26 (built-ins only; no install step). macOS may need `DEVELOP
 - [Runbook](docs/runbook.md)
 - [Security](docs/security.md)
 - [Limits](docs/limits.md)
+- [Production readiness](docs/production-readiness.md)
 - [Demo notes](docs/demo.md)
 - [Eval report](docs/eval-report.md)
 - [Review dispositions](docs/reviews/dispositions.md)

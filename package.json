@@ -1,0 +1,19 @@
+{
+  "name": "front-desk-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first after-hours front desk: contract-driven booking, reminders and guardrails. Synthetic, test-mode demo.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "verify": "make verify",
+    "demo": "node src/server.ts",
+    "evals": "node evals/run_evals.ts --write",
+    "benchmark": "node scripts/benchmark.ts",
+    "mutate": "node scripts/mutation_check.ts",
+    "smoke:n8n": "bash scripts/n8n_smoke.sh",
+    "smoke:ollama": "ALLOW_REAL_MODEL=1 node scripts/smoke_ollama.ts"
+  }
+}

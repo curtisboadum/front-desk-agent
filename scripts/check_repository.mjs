@@ -32,6 +32,8 @@ const REQUIRED_DOCS = [
   'docs/runbook.md',
   'docs/security.md',
   'docs/limits.md',
+  'docs/production-readiness.md',
+  'docs/release-notes-v1.0.0.md',
   'docs/demo.md',
   'docs/eval-report.md',
   'docs/index.html',
