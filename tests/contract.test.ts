@@ -12,6 +12,19 @@ const INVALID_DIR = join(ROOT, 'fixtures', 'invalid');
 
 const CLINIC_SERVICES = ['BOTOX_FILLER', 'LASER_FACIAL', 'SKIN_CONSULT', 'UNKNOWN'];
 
+const INTENTS = [
+  'GREETING',
+  'BOOK',
+  'RESCHEDULE',
+  'CANCEL',
+  'ASK_SERVICE',
+  'MEDICAL_QUESTION',
+  'EMERGENCY',
+  'HUMAN_REQUEST',
+  'OPT_OUT',
+  'OTHER',
+];
+
 const STATES = [
   'NEW',
   'ROUTING',
@@ -48,6 +61,33 @@ const EVENTS = [
   'handoff_triggered',
   'opt_out',
   'replayed_message',
+];
+
+const TEMPLATES = [
+  'ACK',
+  'ASK_SERVICE',
+  'OFFER_SLOTS',
+  'BOOKING_CONFIRMED',
+  'RESCHEDULE_CONFIRMED',
+  'CANCEL_CONFIRMED',
+  'REMINDER_24H',
+  'REMINDER_2H',
+  'NO_SHOW_RECOVERY',
+  'HANDOFF_ACK',
+  'OPT_OUT_ACK',
+  'MISSED_CALL_TEXTBACK',
+];
+
+const INVARIANTS = [
+  'handoff state stops automated booking and advice',
+  'no template can contain medical advice',
+  'one active appointment per booking token/request',
+  'slot uniqueness enforced in transaction',
+  'cancelled appointment suppresses reminders',
+  'missed_call call_id deduped',
+  'duplicate message_id returns original result',
+  'out-of-order message cannot overwrite newer state version',
+  'all outbound messages are test mode in v1',
 ];
 
 // States where automation must be fully stopped. No event may leave them.
@@ -106,8 +146,11 @@ test('contract metadata matches the canonical front-desk contract', () => {
   assert.equal(contract.contract, 'front-desk.conversation');
   assert.equal(contract.version, '1.0');
   assert.deepEqual(contract.services, CLINIC_SERVICES);
+  assert.deepEqual(contract.intents, INTENTS);
   assert.deepEqual(contract.states, STATES);
   assert.deepEqual(contract.events, EVENTS);
+  assert.deepEqual(contract.templates, TEMPLATES);
+  assert.deepEqual(contract.invariants, INVARIANTS);
   for (const list of [contract.services, contract.intents, contract.states, contract.events, contract.templates]) {
     assert.ok(list.length > 0);
     assert.equal(new Set(list).size, list.length);
@@ -220,14 +263,14 @@ test('handoff and opt-out stop automated booking, and opt-out is allowed on hand
   }
 });
 
-test('unknown input asks once, then hands off on the second unknown', () => {
+test('contract records two clarification turns and the unknown handoff trigger', () => {
   assert.equal(contract.guardrails.max_clarifying_turns, 2);
   assert.ok(contract.guardrails.handoff_triggers.includes('UNKNOWN_AFTER_TWO_TURNS'));
   assert.equal(allowed('ROUTING', 'inbound_message', 'ROUTING'), true);
   assert.equal(allowed('ROUTING', 'handoff_triggered', 'HANDOFF_REQUIRED'), true);
 });
 
-test('service catalog defaults to the clinic set and accepts configured home services', () => {
+test('service catalog defaults to the clinic set and accepts the v1 home service hints', () => {
   assert.deepEqual(contract.services, CLINIC_SERVICES);
   assert.equal(contract.services.includes('PLUMBING'), false);
   assert.equal(contract.services.includes('HVAC'), false);

@@ -10,6 +10,8 @@ Validate every command through `src/contract.ts` against `conversation.state.jso
 
 The contract includes `COMPLETED` and `appointment.completed`. Completion is allowed from `BOOKED` and `REMINDER_SCHEDULED` and emits one event for downstream Proposal Engine and Follow-up Desk handling.
 
+`CLOSED` and `ERROR` are reserved states in v1. No event currently enters either state, so `allowed()` rejects transitions into them. Later controller work must define close and error semantics before using these states.
+
 Edit only `conversation.state.json`, then regenerate the workflow fragment with `node scripts/generate_workflow_contract.mjs`. The generated file must never be edited by hand.
 
 ## Outputs

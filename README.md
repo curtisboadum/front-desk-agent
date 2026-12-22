@@ -1,6 +1,6 @@
 # Front Desk Agent
 
-A local-first front desk agent. It handles inbound messages and missed calls, routes each request, books appointments and follows up.
+A local-first front desk agent. The FD-01 foundation defines the canonical conversation contract, validator, fixtures and offline verification scaffold for inbound messages, missed calls, routing, booking and follow-up.
 
 ## The contract in 90 seconds
 
@@ -28,7 +28,7 @@ Node 26. The scripts use Node built-ins only, so there is nothing to install.
 - `01_contract` holds the canonical conversation state.
 - `02_intake` to `05_followup` hold the pipeline stages.
 - `scripts` holds verification and the contract parity generator.
-- `tests` holds the contract, parity and behaviour tests.
+- `tests` holds the contract and parity tests. Runtime behaviour tests arrive with later tasks.
 - `evals/conversations` holds recorded conversations for the eval runner.
 - `docs/evidence` holds the saved red and green transcripts.
 

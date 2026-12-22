@@ -3,7 +3,7 @@
 | Claim | Evidence |
 | --- | --- |
 | The parity generator copies the canonical contract byte for byte | `tests/contract-parity.test.ts`, `docs/evidence/fd01-parity-green.txt` |
-| The parity check fails on a missing, stale or malformed contract | `tests/contract-parity.test.ts`, `docs/evidence/fd01-parity-red.txt` |
+| The parity check fails on a missing or stale fragment and on a malformed contract | `tests/contract-parity.test.ts`, `docs/evidence/fd01-parity-red.txt` |
 | The parity check never writes to the contract or the fragment | `tests/contract-parity.test.ts` |
 | Every valid fixture is accepted with its declared kind | `tests/contract.test.ts`, `docs/evidence/fd01-green.txt`, `fixtures/valid/` |
 | Every invalid fixture fails for its declared reason | `tests/contract.test.ts`, `docs/evidence/fd01-green.txt`, `fixtures/invalid/` |
