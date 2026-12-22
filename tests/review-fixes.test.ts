@@ -323,13 +323,13 @@ test('audit and events reject REPLACE, outbox enforces test mode, CRM redirect b
   );
 
   const body = JSON.stringify({ event_id: 'e1' });
-  const signature = signCrmBody('synthetic-signing-key-0001', body);
-  assert.equal(verifyCrmSignature('synthetic-signing-key-0001', body, `${signature}zz`), false);
-  assert.equal(verifyCrmSignature('synthetic-signing-key-0001', body, `${signature.slice(0, 63)}`), false);
+  const signature = signCrmBody('test-only-key', body);
+  assert.equal(verifyCrmSignature('test-only-key', body, `${signature}zz`), false);
+  assert.equal(verifyCrmSignature('test-only-key', body, `${signature.slice(0, 63)}`), false);
 
   let redirectMode = '';
   const sync = createCrmSync({
-    signingKey: 'synthetic-signing-key-0001',
+    signingKey: 'test-only-key',
     endpoint: 'http://127.0.0.1:1/events',
     allowSend: true,
     fetchImpl: (async (_url: any, init: any) => {

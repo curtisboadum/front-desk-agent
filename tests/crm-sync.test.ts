@@ -10,7 +10,7 @@ import {
 import type { CrmEventPayload } from '../src/adapters/crm_sync.ts';
 import { openDesk, iso, slot, inbound, book, HOUR, T0 } from './helpers/frontdesk.ts';
 
-const SIGNING_KEY = 'synthetic-signing-key-0001';
+const SIGNING_KEY = 'test-only-key';
 
 function sampleEvent(): CrmEventPayload {
   return {

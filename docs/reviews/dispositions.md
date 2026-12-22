@@ -38,3 +38,13 @@ No High or Medium finding is left unresolved. All findings above were fixed and 
 ## Publication history note
 
 Before publication, the FD-02 commit author identity was normalised to the GitHub noreply address (`192435264+curtisboadum@users.noreply.github.com`) on all commits; file trees are unchanged. Pre-normalisation SHAs referenced in the reviewer reports map as: reviewed candidate `2b60168` → `c31be3e`; fixed candidate `4fd15fc` → `f0480b2`; recheck commit `e2981e1` → `ed319ca`. QA clean-clone review runs on the final tree.
+
+## QA clean-clone review (qa.md)
+
+| ID | Severity | Finding | Disposition | Evidence |
+| --- | --- | --- | --- | --- |
+| QA-01 | Medium | EVIDENCE/README cited missing publish-gate and unverified public CI/tag/release/Pages | **Fixed at publish**: public repository, CI runs, tag, release and Pages verified and recorded in docs/evidence/publish-gate.md; EVIDENCE links it | docs/evidence/publish-gate.md |
+| QA-02 | Low | gitleaks flagged synthetic CRM test signing keys | **Fixed**: low-entropy test fixture key renamed to test-only-key; gitleaks detect --no-git reports no leaks | gitleaks 8.30.1 clean scan |
+| QA-03 | Low | final-verify.txt file counts lagged HEAD | **Fixed**: final-verify.txt regenerated at final commit | docs/evidence/final-verify.txt |
+
+Clean-clone QA verdict: PASS for execution and product evidence; all follow-ups dispositioned above.
