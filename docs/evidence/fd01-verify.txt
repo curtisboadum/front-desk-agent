@@ -1,0 +1,36 @@
+bash scripts/verify.sh
+✔ check fails when the fragment is missing (64.308083ms)
+✔ generate writes the full canonical contract (120.150916ms)
+✔ check passes after generate (120.210333ms)
+✔ check fails on a stale fragment and writes nothing (120.728833ms)
+✔ check fails on a malformed contract and writes nothing (122.659291ms)
+✔ generate refuses a malformed contract (60.012292ms)
+✔ the canonical contract is never modified (185.869708ms)
+✔ contract metadata matches the canonical front-desk contract (0.554583ms)
+✔ guardrails encode handoff, clarification and test-mode rules (0.056875ms)
+✔ transitions are explicit, unique triples over known states and events (0.2175ms)
+✔ terminal states never reopen, not even on a clock tick (0.65575ms)
+✔ booking is externally observable and completion works from BOOKED and REMINDER_SCHEDULED (0.059333ms)
+✔ only one reschedule is pending at a time (0.048125ms)
+✔ handoff and opt-out stop automated booking, and opt-out is allowed on handoff (0.141875ms)
+✔ unknown input asks once, then hands off on the second unknown (0.038292ms)
+✔ service catalog defaults to the clinic set and accepts configured home services (0.846292ms)
+✔ every valid fixture is accepted with its declared kind (0.549ms)
+✔ every invalid fixture fails for the manifest reason (0.60775ms)
+✔ validateCommand rejects non-plain input and hidden fields (0.078166ms)
+✔ validateCommand accepts only strict canonical UTC timestamps (0.068916ms)
+✔ validateCommand requires test_mode to be the boolean true (0.044291ms)
+✔ validateCommand bounds expected_version to non-negative safe integers (0.083917ms)
+✔ validateCommand rejects unsafe identifiers (0.094542ms)
+✔ validateCommand accepts only fictional UK phone numbers (0.050666ms)
+✔ validateCommand checks inbound channel, locale and text (0.083291ms)
+✔ allowed returns false for unknown or malformed triples (0.033833ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 893.349792
+workflows/contract.fragment.json matches 01_contract/conversation.state.json

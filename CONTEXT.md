@@ -6,7 +6,7 @@ The repository follows the ICM form. Every numbered folder is one stage of the p
 
 ## Current stage
 
-The repository scaffold, the contract parity generator, CI and the evidence notes are in place. The canonical contract, fixtures, contract tests and validator arrive through integration.
+FD-01 is in place: the repository scaffold, contract parity generator, CI, canonical contract, valid and invalid fixtures, contract validator, contract tests and stage contexts are present. Runtime conversations, routing, booking, follow-up and evals arrive in later tasks.
 
 ## Map
 
