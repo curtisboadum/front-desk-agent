@@ -1,0 +1,8 @@
+{
+  "kind": "missed_call",
+  "call_id": "call-demo-001",
+  "from": "+441234567890",
+  "service_hint": "SKIN_CONSULT",
+  "occurred_at": "2026-12-22T09:00:00.000Z",
+  "test_mode": true
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "inbound",
+  "message_id": "msg-demo-001",
+  "conversation_id": "conv-demo-001",
+  "from": "+447700900101",
+  "channel": "email",
+  "text": "Hello",
+  "locale": "en-GB",
+  "occurred_at": "2026-12-22T09:30:00.000Z",
+  "expected_version": 0,
+  "test_mode": true
+}

@@ -1,0 +1,446 @@
+✖ contract metadata matches the canonical front-desk contract (0.716708ms)
+✖ guardrails encode handoff, clarification and test-mode rules (0.334792ms)
+✖ transitions are explicit, unique triples over known states and events (1.702042ms)
+✖ terminal states never reopen, not even on a clock tick (0.073375ms)
+✖ booking is externally observable and completion works from BOOKED and REMINDER_SCHEDULED (0.07675ms)
+✖ only one reschedule is pending at a time (0.059791ms)
+✖ handoff and opt-out stop automated booking, and opt-out is allowed on handoff (0.06875ms)
+✖ unknown input asks once, then hands off on the second unknown (0.051208ms)
+✖ service catalog defaults to the clinic set and accepts configured home services (0.107334ms)
+✖ every valid fixture is accepted with its declared kind (0.572375ms)
+✖ every invalid fixture fails for the manifest reason (0.49375ms)
+✖ validateCommand rejects non-plain input and hidden fields (0.687792ms)
+✖ validateCommand accepts only strict canonical UTC timestamps (0.089667ms)
+✖ validateCommand requires test_mode to be the boolean true (0.071708ms)
+✖ validateCommand bounds expected_version to non-negative safe integers (0.06175ms)
+✖ validateCommand rejects unsafe identifiers (0.061916ms)
+✖ validateCommand accepts only fictional UK phone numbers (0.055ms)
+✖ validateCommand checks inbound channel, locale and text (0.060792ms)
+✖ allowed returns false for unknown or malformed triples (0.04275ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 0
+ℹ fail 19
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.893083
+
+✖ failing tests:
+
+test at tests/contract.test.ts:105:1
+✖ contract metadata matches the canonical front-desk contract (0.716708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'front-desk.conversation'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:106:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'front-desk.conversation',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:117:1
+✖ guardrails encode handoff, clarification and test-mode rules (0.334792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'diagnosis',
+  -   'prescription',
+  -   'dosage',
+  -   'medical advice'
+  - ]
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:118:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'diagnosis', 'prescription', 'dosage', 'medical advice' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:138:1
+✖ transitions are explicit, unique triples over known states and events (1.702042ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(contract.transitions.length > 0)
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:139:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:169:1
+✖ terminal states never reopen, not even on a clock tick (0.073375ms)
+  AssertionError [ERR_ASSERTION]: CANCELLED
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:171:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:185:1
+✖ booking is externally observable and completion works from BOOKED and REMINDER_SCHEDULED (0.07675ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:186:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:198:1
+✖ only one reschedule is pending at a time (0.059791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:199:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:211:1
+✖ handoff and opt-out stop automated booking, and opt-out is allowed on handoff (0.06875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:212:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:223:1
+✖ unknown input asks once, then hands off on the second unknown (0.051208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:224:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:230:1
+✖ service catalog defaults to the clinic set and accepts configured home services (0.107334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'BOTOX_FILLER',
+  -   'LASER_FACIAL',
+  -   'SKIN_CONSULT',
+  -   'UNKNOWN'
+  - ]
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:231:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'BOTOX_FILLER', 'LASER_FACIAL', 'SKIN_CONSULT', 'UNKNOWN' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:249:1
+✖ every valid fixture is accepted with its declared kind (0.572375ms)
+  AssertionError [ERR_ASSERTION]: book.json
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:255:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:268:1
+✖ every invalid fixture fails for the manifest reason (0.49375ms)
+  AssertionError [ERR_ASSERTION]: book-missing-slot.json
+  + actual - expected
+  
+  + 'invalid_shape'
+  - 'missing_field'
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:276:14)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid_shape',
+    expected: 'missing_field',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:282:1
+✖ validateCommand rejects non-plain input and hidden fields (0.687792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 'invalid_shape',
+  -   code: 'unknown_field',
+      ok: false
+    }
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:298:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { ok: false, code: 'invalid_shape' },
+    expected: { ok: false, code: 'unknown_field' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:312:1
+✖ validateCommand accepts only strict canonical UTC timestamps (0.089667ms)
+  AssertionError [ERR_ASSERTION]: 2026-12-22T10:00:00.000Z
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:315:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:333:1
+✖ validateCommand requires test_mode to be the boolean true (0.071708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:339:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:350:1
+✖ validateCommand bounds expected_version to non-negative safe integers (0.06175ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:359:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:378:1
+✖ validateCommand rejects unsafe identifiers (0.061916ms)
+  AssertionError [ERR_ASSERTION]: req-demo-001
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:381:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:406:1
+✖ validateCommand accepts only fictional UK phone numbers (0.055ms)
+  AssertionError [ERR_ASSERTION]: +447700900100
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:415:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:432:1
+✖ validateCommand checks inbound channel, locale and text (0.060792ms)
+  AssertionError [ERR_ASSERTION]: chat
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:445:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/contract.test.ts:468:1
+✖ allowed returns false for unknown or malformed triples (0.04275ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<repo>/tests/contract.test.ts:469:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

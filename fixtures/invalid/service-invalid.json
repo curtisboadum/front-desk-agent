@@ -1,0 +1,8 @@
+{
+  "kind": "missed_call",
+  "call_id": "call-demo-001",
+  "from": "+447700900101",
+  "service_hint": "DENTISTRY",
+  "occurred_at": "2026-12-22T09:00:00.000Z",
+  "test_mode": true
+}

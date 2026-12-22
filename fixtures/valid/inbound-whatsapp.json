@@ -1,0 +1,12 @@
+{
+  "kind": "inbound",
+  "message_id": "msg-demo-002",
+  "conversation_id": "conv-demo-002",
+  "from": "+447700900102",
+  "channel": "whatsapp",
+  "text": "Can I move my appointment to Friday?",
+  "locale": "en-GB",
+  "occurred_at": "2026-12-22T09:45:00.000Z",
+  "expected_version": 3,
+  "test_mode": true
+}

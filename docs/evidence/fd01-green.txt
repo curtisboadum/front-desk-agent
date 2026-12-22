@@ -1,0 +1,27 @@
+✔ contract metadata matches the canonical front-desk contract (0.580834ms)
+✔ guardrails encode handoff, clarification and test-mode rules (0.063667ms)
+✔ transitions are explicit, unique triples over known states and events (0.231458ms)
+✔ terminal states never reopen, not even on a clock tick (0.675125ms)
+✔ booking is externally observable and completion works from BOOKED and REMINDER_SCHEDULED (0.059958ms)
+✔ only one reschedule is pending at a time (0.048625ms)
+✔ handoff and opt-out stop automated booking, and opt-out is allowed on handoff (0.147667ms)
+✔ unknown input asks once, then hands off on the second unknown (0.032417ms)
+✔ service catalog defaults to the clinic set and accepts configured home services (0.913583ms)
+✔ every valid fixture is accepted with its declared kind (2.412333ms)
+✔ every invalid fixture fails for the manifest reason (1.598375ms)
+✔ validateCommand rejects non-plain input and hidden fields (0.100875ms)
+✔ validateCommand accepts only strict canonical UTC timestamps (0.058917ms)
+✔ validateCommand requires test_mode to be the boolean true (0.04575ms)
+✔ validateCommand bounds expected_version to non-negative safe integers (0.07075ms)
+✔ validateCommand rejects unsafe identifiers (0.092375ms)
+✔ validateCommand accepts only fictional UK phone numbers (0.049ms)
+✔ validateCommand checks inbound channel, locale and text (0.082666ms)
+✔ allowed returns false for unknown or malformed triples (0.04ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.183958

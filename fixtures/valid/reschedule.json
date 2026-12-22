@@ -1,0 +1,9 @@
+{
+  "kind": "reschedule",
+  "request_id": "req-demo-002",
+  "conversation_id": "conv-demo-001",
+  "expected_version": 2,
+  "slot_id": "slot-demo-002",
+  "occurred_at": "2026-12-22T10:10:00.000Z",
+  "test_mode": true
+}
