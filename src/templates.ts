@@ -21,7 +21,7 @@ export const TEMPLATES: Record<string, TemplateRenderer> = {
   REMINDER_2H: (data) =>
     `Reminder: your appointment is in 2 hours at ${field(data, 'slot_start')}. Reference ${field(data, 'appointment_id')}.`,
   NO_SHOW_RECOVERY: (data) =>
-    `We missed you at your appointment. Reply to rebook a new time. Reference ${field(data, 'appointment_id')}.`,
+    `We missed you at your appointment. Rebook here: https://front-desk.test/book?ref=${encodeURIComponent(field(data, 'appointment_id'))}`,
   HANDOFF_ACK: () =>
     'A team member will reply to you shortly. This conversation has been passed to a person.',
   OPT_OUT_ACK: () => 'You have been opted out. You will not receive further automated messages.',

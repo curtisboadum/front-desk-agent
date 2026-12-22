@@ -218,6 +218,9 @@ test('no-show recovery is sent once per appointment', (t) => {
   const countRecovery = () =>
     desk.listOutbox('conv-rem-noshow').filter((m) => m.template_id === 'NO_SHOW_RECOVERY').length;
   assert.equal(countRecovery(), 1);
+  const recoveryMessage = desk.listOutbox('conv-rem-noshow').find((m) => m.template_id === 'NO_SHOW_RECOVERY');
+  assert.ok(recoveryMessage);
+  assert.ok(recoveryMessage.body.includes('https://front-desk.test/book?ref='));
 
   desk.handle({
     kind: 'no_show',

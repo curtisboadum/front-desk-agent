@@ -9,6 +9,6 @@
 - **n8n is loopback-only**: the smoke uses pinned `n8n@2.50.17` with diagnostics and templates disabled on loopback ports. No hosted deployment, auth or scaling claim.
 - **Simplified conversation grammar**: rule classification covers the documented services and intents with keyword patterns; it does not claim general natural-language understanding.
 - **No Arabic or multilingual clinical review**, no voice/LiveKit, no production authentication/SSO.
-- **Reschedule/reminder edge cases**: tests cover the documented 24h/2h boundaries, month-end/DST are not exhaustively evaluated beyond canonical UTC timestamps.
+- **Time edges**: tests cover the documented 24h/2h boundaries, month-end/year-boundary appointments and both Europe/London DST transition dates in UTC (`tests/time-edges.test.ts`). Other display timezones and broader locale formatting are not evaluated.
 
 Anything labelled real, simulated or unverified in README and EVIDENCE.md follows these boundaries.

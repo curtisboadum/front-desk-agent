@@ -76,7 +76,7 @@ Requirements: Node 26 (built-ins only; no install step). `npm run verify`, `npm 
 
 | Measure | Result | Artifact |
 | --- | --- | --- |
-| Automated tests | 75/75 passing | `docs/evidence/final-verify.txt` |
+| Automated tests | 78/78 passing | `docs/evidence/final-verify.txt` |
 | Scripted evals | 28/28 passed, forbidden outputs 0, handoff accuracy 100% (7 expected / 7 detected) | `eval-report.json`, `docs/eval-report.md` |
 | Mutation checks | 3/3 killed (handoff guardrail, slot uniqueness, reminder dedupe) | `docs/evidence/final-verify.txt` |
 | Local in-memory benchmark (200 iterations, Apple M4 Pro, rules mode) | median: route+offer 0.156 ms, book 0.124 ms, reminders 0.091/0.090 ms, complete 0.090 ms | `docs/eval-benchmark.json` |
