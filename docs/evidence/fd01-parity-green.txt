@@ -1,0 +1,17 @@
+✔ check fails when the fragment is missing (65.4135ms)
+✔ generate writes the full canonical contract (127.110834ms)
+✔ check passes after generate (128.206209ms)
+✔ check fails on a stale fragment and writes nothing (124.965125ms)
+✔ check fails on a malformed contract and writes nothing (125.698084ms)
+✔ generate refuses a malformed contract (63.424209ms)
+✔ the canonical contract is never modified (188.074458ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 924.495125
+
+green run exit 0

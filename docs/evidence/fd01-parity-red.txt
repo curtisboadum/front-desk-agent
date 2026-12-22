@@ -1,0 +1,108 @@
+✖ check fails when the fragment is missing (0.48625ms)
+✖ generate writes the full canonical contract (0.064166ms)
+✖ check passes after generate (0.043959ms)
+✖ check fails on a stale fragment and writes nothing (0.051625ms)
+✖ check fails on a malformed contract and writes nothing (0.043833ms)
+✖ generate refuses a malformed contract (0.035083ms)
+✖ the canonical contract is never modified (0.036041ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.490541
+
+✖ failing tests:
+
+test at tests/contract-parity.test.ts:67:1
+✖ check fails when the fragment is missing (0.48625ms)
+  Error: scripts/generate_workflow_contract.mjs is missing
+      at makeRoot (<path>:31:11)
+      at withRoot (<path>:42:16)
+      at TestContext.<anonymous> (<path>:68:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal<path>:1402:25)
+      at Test.start (node:internal<path>:1262:17)
+      at startSubtestAfterBootstrap (node:internal<path>:387:17)
+
+test at tests/contract-parity.test.ts:76:1
+✖ generate writes the full canonical contract (0.064166ms)
+  Error: scripts/generate_workflow_contract.mjs is missing
+      at makeRoot (<path>:31:11)
+      at withRoot (<path>:42:16)
+      at TestContext.<anonymous> (<path>:77:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal<path>:1402:25)
+      at Test.processPendingSubtests (node:internal<path>:974:18)
+      at Test.postRun (node:internal<path>:1542:19)
+      at Test.run (node:internal<path>:1467:12)
+      at async startSubtestAfterBootstrap (node:internal<path>:387:3)
+
+test at tests/contract-parity.test.ts:89:1
+✖ check passes after generate (0.043959ms)
+  Error: scripts/generate_workflow_contract.mjs is missing
+      at makeRoot (<path>:31:11)
+      at withRoot (<path>:42:16)
+      at TestContext.<anonymous> (<path>:90:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal<path>:1402:25)
+      at Test.processPendingSubtests (node:internal<path>:974:18)
+      at Test.postRun (node:internal<path>:1542:19)
+      at Test.run (node:internal<path>:1467:12)
+      at async Test.processPendingSubtests (node:internal<path>:974:7)
+
+test at tests/contract-parity.test.ts:97:1
+✖ check fails on a stale fragment and writes nothing (0.051625ms)
+  Error: scripts/generate_workflow_contract.mjs is missing
+      at makeRoot (<path>:31:11)
+      at withRoot (<path>:42:16)
+      at TestContext.<anonymous> (<path>:98:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal<path>:1402:25)
+      at Test.processPendingSubtests (node:internal<path>:974:18)
+      at Test.postRun (node:internal<path>:1542:19)
+      at Test.run (node:internal<path>:1467:12)
+      at async Test.processPendingSubtests (node:internal<path>:974:7)
+
+test at tests/contract-parity.test.ts:112:1
+✖ check fails on a malformed contract and writes nothing (0.043833ms)
+  Error: scripts/generate_workflow_contract.mjs is missing
+      at makeRoot (<path>:31:11)
+      at withRoot (<path>:42:16)
+      at TestContext.<anonymous> (<path>:113:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal<path>:1402:25)
+      at Test.processPendingSubtests (node:internal<path>:974:18)
+      at Test.postRun (node:internal<path>:1542:19)
+      at Test.run (node:internal<path>:1467:12)
+      at async Test.processPendingSubtests (node:internal<path>:974:7)
+
+test at tests/contract-parity.test.ts:125:1
+✖ generate refuses a malformed contract (0.035083ms)
+  Error: scripts/generate_workflow_contract.mjs is missing
+      at makeRoot (<path>:31:11)
+      at withRoot (<path>:42:16)
+      at TestContext.<anonymous> (<path>:126:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal<path>:1402:25)
+      at Test.processPendingSubtests (node:internal<path>:974:18)
+      at Test.postRun (node:internal<path>:1542:19)
+      at Test.run (node:internal<path>:1467:12)
+      at async Test.processPendingSubtests (node:internal<path>:974:7)
+
+test at tests/contract-parity.test.ts:134:1
+✖ the canonical contract is never modified (0.036041ms)
+  Error: scripts/generate_workflow_contract.mjs is missing
+      at makeRoot (<path>:31:11)
+      at withRoot (<path>:42:16)
+      at TestContext.<anonymous> (<path>:135:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal<path>:1402:25)
+      at Test.processPendingSubtests (node:internal<path>:974:18)
+      at Test.postRun (node:internal<path>:1542:19)
+      at Test.run (node:internal<path>:1467:12)
+      at async Test.processPendingSubtests (node:internal<path>:974:7)
+
+red run exit 1
