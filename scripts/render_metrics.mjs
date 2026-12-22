@@ -92,7 +92,7 @@ ${rows}
   </section>
 
   <footer>
-    <span>Generated from <a href="../eval-report.json">eval-report.json</a> and <a href="eval-benchmark.json">eval-benchmark.json</a>.</span>
+    <span>Generated from <a href="eval-report.json">eval-report.json</a> and <a href="eval-benchmark.json">eval-benchmark.json</a>.</span>
     <span><a href="./">Landing page</a> · <a href="../README.md">README</a></span>
   </footer>
 </div>

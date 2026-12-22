@@ -28,3 +28,19 @@ Static adversarial review against the spec invariants, `make verify`, and throwa
 8. **CR-08 [Low] src/adapters/crm_sync.ts:20-30** — `verifyCrmSignature` accepts trailing junk (`<valid>zz`) because `Buffer.from(hex)` ignores non-hex chars; reproduced true. Disposition: require strict 64-hex before timingSafeEqual.
 
 9. **CR-09 [Low] src/adapters/calendar_google_test.ts:50** — `/production|prod\b/i` lets `prodtest` pass the "test" gate despite the production-looking refusal claim; reproduced enabled=true. Disposition: tighten predicate and add test.
+
+## Recheck (4fd15fc)
+
+`DEVELOPER_DIR=/Library/Developer/CommandLineTools make verify` is green: 75/75 tests, evals 28/28 (forbidden 0), mutations 3/3 killed, `repository check OK`. `docs/reviews/dispositions.md` exists and `docs/evidence/final-verify.txt` is regenerated green, matching EVIDENCE.md:8.
+
+- CR-01 **Resolved**: link resolves; verify exits 0.
+- CR-02 **Resolved**: artifact and claim agree.
+- CR-03 **Resolved**: probe returns `conversation_conflict`, zero callback tasks.
+- CR-04 **Resolved**: probe confirms reschedule releases old/reserves new, cancel releases; rollback releases new.
+- CR-05 **Resolved**: past slot rejected `slot_in_past`; status/future checks inside transactions.
+- CR-06 **Resolved**: SLOT_OFFERED switch updated service to `LASER_FACIAL` and offered the laser slot.
+- CR-07 **Resolved**: book then reschedule with shared `request_id` succeeded.
+- CR-08 **Resolved**: junk-suffixed signature rejected, valid accepted.
+- CR-09 **Resolved**: `prodtest` disabled with gate on.
+
+**Verdict: PASS.** All CR-01..CR-09 resolved; no remaining findings.

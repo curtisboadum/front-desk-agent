@@ -33,3 +33,20 @@ SR-08 [Low] `src/server.ts:223-236` — unauthenticated dead-letter route accept
 SR-09 [Low] `src/server.ts:240` — 500 responses expose internal `error.message` (probe leaked template guard message). Required disposition: generic body, internal logging.
 
 SR-10 [Low] `src/server.ts:132` — `startsWith(demoDir)` lacks separator (sibling-prefix bug); not reachable via tested encodings. Required disposition: use `demoDir + sep` or `relative()` containment.
+
+## Recheck (4fd15fc)
+
+Re-ran `DEVELOPER_DIR=/Library/Developer/CommandLineTools make verify`: green — 75/75 tests, workflow parity, 28/28 evals, 3/3 mutations killed, repository check OK; `docs/reviews/dispositions.md` exists and `docs/evidence/final-verify.txt` matches the green run. Reviewed the fix source and `tests/review-fixes.test.ts`, and spot-probed each finding:
+
+- SR-01 resolved: rules guardrail intent vetoes mocked Ollama (`MEDICAL_QUESTION`, `rules`).
+- SR-02 resolved: `host: '0.0.0.0'` throws; loopback allowlist enforced.
+- SR-03 resolved: CRM/Ollama fetches set `redirect: 'error'`; CRM timeout added.
+- SR-04 resolved: `INSERT OR REPLACE` on audit/events rejected; recursive triggers and duplicate-key triggers present.
+- SR-05 resolved: `prodtest` disabled; `prod` substring rejected; redirect error and timeout added.
+- SR-06 resolved: email and phone masked in handoff summary.
+- SR-07 resolved: outbox `live` insert rejected by CHECK; mapper returns stored mode.
+- SR-08 resolved: oversized message/payload rejected; row cap 500.
+- SR-09 resolved: 500 body is generic `internal_error`.
+- SR-10 resolved: `relative()` containment; traversal probes 404.
+
+Verdict: PASS — all SR-01..SR-10 findings resolved; no remaining findings.
