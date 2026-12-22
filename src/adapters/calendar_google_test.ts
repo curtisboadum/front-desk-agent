@@ -47,9 +47,10 @@ export function createGoogleTestCalendarAdapter(
     return { enabled: false, calendarId: '', writeEvent: deny };
   }
 
-  if (/production|prod\b/i.test(calendarId)) {
+  const safeTestCalendar = /test/i.test(calendarId) && !/prod/i.test(calendarId);
+  if (!safeTestCalendar) {
     const deny = async (): Promise<never> => {
-      throw new GoogleCalendarAdapterDisabledError('refusing to write to a production calendar');
+      throw new GoogleCalendarAdapterDisabledError('refusing to write to a production-looking calendar');
     };
     return { enabled: false, calendarId: '', writeEvent: deny };
   }
@@ -71,6 +72,8 @@ export function createGoogleTestCalendarAdapter(
           start: { dateTime: event.start_at_utc },
           end: { dateTime: event.end_at_utc },
         }),
+        redirect: 'error',
+        signal: AbortSignal.timeout(10_000),
       });
       return { ok: response.ok, dry_run: false };
     },

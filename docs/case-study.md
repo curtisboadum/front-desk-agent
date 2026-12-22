@@ -22,7 +22,7 @@ This project is a portfolio demonstration for a clinic or home-services front de
 
 - 28 scripted conversations pass with 0 forbidden-output terms and 100% handoff classification agreement (7 expected handoffs, 7 detected).
 - 3 mutations (remove handoff guardrail, remove slot uniqueness, remove reminder dedupe) are killed by the existing tests.
-- 200 local synthetic booking/reminder/completion flows complete with 0 failed checks; median per-operation latency is 0.087–0.160 ms on an Apple M4 Pro with in-memory SQLite.
+- 200 local synthetic booking/reminder/completion flows complete with 0 failed checks; median per-operation latency is 0.090–0.156 ms on an Apple M4 Pro with in-memory SQLite.
 - n8n 2.50.17 imports and publishes both workflows; inbound and missed-call webhooks reach the controller and a forced error writes one dead letter.
 
 ## Boundaries

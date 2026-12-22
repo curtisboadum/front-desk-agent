@@ -8,6 +8,7 @@ export interface CalendarReservationResult {
 export interface SimulatedCalendar {
   addSlot(slot: SlotInput): void;
   reserve(slotId: string): CalendarReservationResult;
+  release(slotId: string): void;
   failNextTimeout(): void;
   availability(service: string): SlotInput[];
   slots(): SlotInput[];
@@ -39,6 +40,9 @@ export function createCalendarSim(initial: SlotInput[] = []): SimulatedCalendar 
       if (booked.has(slotId)) return { ok: false, code: 'slot_unavailable' };
       booked.add(slotId);
       return { ok: true };
+    },
+    release(slotId: string): void {
+      booked.delete(slotId);
     },
     failNextTimeout(): void {
       timeoutNext = true;

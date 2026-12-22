@@ -19,13 +19,10 @@ export function signCrmBody(signingKey: string, body: string): string {
 
 export function verifyCrmSignature(signingKey: string, body: string, signature: string): boolean {
   if (typeof signature !== 'string') return false;
+  const hex = signature.startsWith('sha256=') ? signature.slice('sha256='.length) : signature;
+  if (!/^[0-9a-f]{64}$/i.test(hex)) return false;
   const expected = Buffer.from(signCrmBody(signingKey, body), 'hex');
-  let actual: Buffer;
-  try {
-    actual = Buffer.from(signature.replace(/^sha256=/, ''), 'hex');
-  } catch {
-    return false;
-  }
+  const actual = Buffer.from(hex, 'hex');
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
 
@@ -97,6 +94,8 @@ export function createCrmSync(options: CrmSyncOptions): CrmSync {
           method: request.method,
           headers: request.headers,
           body: request.body,
+          redirect: 'error',
+          signal: AbortSignal.timeout(5000),
         });
         if (!response.ok) {
           throw new Error(`CRM sync failed with HTTP ${response.status}`);

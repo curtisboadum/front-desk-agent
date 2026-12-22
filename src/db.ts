@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 
 const SCHEMA = `
 PRAGMA foreign_keys = ON;
+PRAGMA recursive_triggers = ON;
 
 CREATE TABLE IF NOT EXISTS conversations (
   conversation_id TEXT PRIMARY KEY,
@@ -87,7 +88,7 @@ CREATE TABLE IF NOT EXISTS outbox (
   conversation_id TEXT NOT NULL,
   template_id TEXT NOT NULL,
   payload_json TEXT NOT NULL,
-  mode TEXT NOT NULL DEFAULT 'test',
+  mode TEXT NOT NULL DEFAULT 'test' CHECK (mode = 'test'),
   status TEXT NOT NULL DEFAULT 'queued',
   attempts INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL
@@ -159,6 +160,13 @@ BEGIN
   SELECT RAISE(ABORT, 'audit_log is append-only');
 END;
 
+CREATE TRIGGER IF NOT EXISTS audit_log_no_replace
+BEFORE INSERT ON audit_log
+WHEN NEW.audit_id IS NOT NULL AND EXISTS (SELECT 1 FROM audit_log WHERE audit_id = NEW.audit_id)
+BEGIN
+  SELECT RAISE(ABORT, 'audit_log is append-only');
+END;
+
 CREATE TRIGGER IF NOT EXISTS events_no_update
 BEFORE UPDATE ON events
 BEGIN
@@ -167,6 +175,13 @@ END;
 
 CREATE TRIGGER IF NOT EXISTS events_no_delete
 BEFORE DELETE ON events
+BEGIN
+  SELECT RAISE(ABORT, 'events are append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS events_no_replace
+BEFORE INSERT ON events
+WHEN EXISTS (SELECT 1 FROM events WHERE event_id = NEW.event_id)
 BEGIN
   SELECT RAISE(ABORT, 'events are append-only');
 END;

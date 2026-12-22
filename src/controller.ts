@@ -148,7 +148,10 @@ export interface FrontDeskOptions {
   now?: () => number;
   classifier?: Classifier;
   notify?: (handoff: HandoffRecord) => void;
-  calendar?: { reserve(slotId: string): CalendarReservation };
+  calendar?: {
+    reserve(slotId: string): CalendarReservation;
+    release?(slotId: string): void;
+  };
 }
 
 export interface FrontDesk {
@@ -187,6 +190,15 @@ function sha256(value: string): string {
 
 function makeId(prefix: string): string {
   return `${prefix}-${randomUUID()}`;
+}
+
+function redactSummary(text: string): string {
+  return text
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted-email]')
+    .replace(/\+?\d[\d\s().-]{6,}\d/g, '[redacted-number]')
+    .slice(0, 160);
 }
 
 export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
@@ -309,8 +321,10 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
     payload: unknown,
     at: string,
   ): void {
+    const existing = db.prepare('SELECT 1 AS present FROM events WHERE event_id = ?').get(eventId);
+    if (existing) return;
     db.prepare(
-      'INSERT OR IGNORE INTO events (event_id, event_type, conversation_id, appointment_id, payload_json, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+      'INSERT INTO events (event_id, event_type, conversation_id, appointment_id, payload_json, created_at) VALUES (?, ?, ?, ?, ?, ?)',
     ).run(eventId, eventType, conversationId, appointmentId, JSON.stringify(payload), at);
   }
 
@@ -371,7 +385,7 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
   function createHandoff(conversationId: string, reason: string, text: string, at: string): HandoffRecord {
     const handoffId = makeId('ho');
     const priority = reason === 'EMERGENCY' || reason === 'MEDICAL_QUESTION' ? 'high' : 'normal';
-    const summary = text.replace(/\s+/g, ' ').trim().slice(0, 160);
+    const summary = redactSummary(text);
     db.prepare(
       'INSERT INTO handoffs (handoff_id, conversation_id, reason, priority, summary_redacted, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
     ).run(handoffId, conversationId, reason, priority, summary, 'open', at);
@@ -424,7 +438,13 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
     if (dup) return dup;
     const at = cmd.occurred_at;
     const conversationId = `conv-call-${cmd.call_id}`;
-    if (!getConvRow(conversationId)) {
+    const existing = getConvRow(conversationId);
+    if (existing) {
+      if (existing.state !== 'NEW') {
+        recordAudit(conversationId, 'missed_call_conflict', cmd.call_id, at);
+        return fail('conversation_conflict', existing);
+      }
+    } else {
       createConversation(conversationId, 'sms', cmd.from, at);
     }
     move(conversationId, 'missed_call', 'ROUTING', at);
@@ -595,7 +615,14 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
         insertOutbox(cmd.conversation_id, 'ACK', {}, at);
       }
     } else if (st === 'SLOT_OFFERED') {
-      const service = (getConvRow(cmd.conversation_id)?.service as string) || classification.service;
+      let service = (getConvRow(cmd.conversation_id)?.service as string) || classification.service;
+      if (classification.service !== 'UNKNOWN') {
+        service = classification.service;
+        db.prepare('UPDATE conversations SET service = ? WHERE conversation_id = ?').run(service, cmd.conversation_id);
+      }
+      if (classification.intent !== 'OTHER' && classification.intent !== 'GREETING') {
+        db.prepare('UPDATE conversations SET intent = ? WHERE conversation_id = ?').run(classification.intent, cmd.conversation_id);
+      }
       const slots = service && service !== 'UNKNOWN' ? availableSlots(service, at) : [];
       if (slots.length > 0) {
         insertOutbox(cmd.conversation_id, 'OFFER_SLOTS', { slots: slots.map(formatSlot).join('; ') }, at);
@@ -639,6 +666,7 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
     if (conv.service && conv.service !== 'UNKNOWN' && slot.service !== conv.service) {
       return fail('service_mismatch', conv);
     }
+    let reservedWithCalendar = false;
     if (calendar) {
       let reservation: CalendarReservation;
       try {
@@ -655,18 +683,23 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
         }
         return fail('calendar_unavailable', conv);
       }
+      reservedWithCalendar = true;
     }
     try {
       return transaction(db, () => {
         const st = getState(cmd.conversation_id);
         if (st !== 'SLOT_OFFERED' && st !== 'BOOKING_PENDING') throw new DomainError('invalid_state');
         move(cmd.conversation_id, 'booking_requested', 'BOOKING_PENDING', at);
+        const freshSlot = getSlotRow(cmd.slot_id);
+        if (!freshSlot) throw new DomainError('slot_not_found');
+        if (freshSlot.status !== 'available') throw new DomainError('slot_unavailable');
+        if (freshSlot.start_at_utc <= at) throw new DomainError('slot_in_past');
         const clash = db.prepare("SELECT appointment_id FROM appointments WHERE slot_id = ? AND status != 'CANCELLED'").get(slot.slot_id);
         if (clash) throw new DomainError('slot_unavailable');
         const appointmentId = makeId('ap');
         db.prepare(
           'INSERT INTO appointments (appointment_id, conversation_id, slot_id, service, status, booking_key, version, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        ).run(appointmentId, cmd.conversation_id, slot.slot_id, slot.service, 'BOOKED', cmd.request_id, 1, at, at);
+        ).run(appointmentId, cmd.conversation_id, slot.slot_id, freshSlot.service, 'BOOKED', `book:${cmd.request_id}`, 1, at, at);
         db.prepare("UPDATE slots SET status = 'booked' WHERE slot_id = ?").run(slot.slot_id);
         move(cmd.conversation_id, 'booking_confirmed', 'BOOKED', at);
         db.prepare("UPDATE conversations SET service = ?, intent = 'BOOK' WHERE conversation_id = ?").run(slot.service, cmd.conversation_id);
@@ -687,9 +720,14 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
         return result;
       });
     } catch (error) {
+      if (reservedWithCalendar && calendar?.release) calendar.release(slot.slot_id);
       if (error instanceof DomainError) {
         recordAudit(cmd.conversation_id, 'booking_rejected', error.code, at);
         return fail(error.code, getConvRow(cmd.conversation_id));
+      }
+      if (String((error as Error)?.message ?? '').includes('UNIQUE constraint failed')) {
+        recordAudit(cmd.conversation_id, 'booking_rejected', 'conflict', at);
+        return fail('conflict', getConvRow(cmd.conversation_id));
       }
       throw error;
     }
@@ -706,10 +744,12 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
       return fail('stale_version', conv);
     }
     try {
-      return transaction(db, () => {
+      let releasedSlotId = '';
+      const result = transaction(db, () => {
         if (!allowed(getState(cmd.conversation_id), 'cancel_requested', 'CANCELLED')) throw new DomainError('invalid_state');
         const appt = activeAppointment(cmd.conversation_id);
         if (appt) {
+          releasedSlotId = appt.slot_id as string;
           db.prepare("UPDATE appointments SET status = 'CANCELLED', updated_at = ? WHERE appointment_id = ?").run(at, appt.appointment_id);
           db.prepare("UPDATE reminders SET status = 'cancelled' WHERE appointment_id = ? AND status = 'pending'").run(appt.appointment_id);
           db.prepare("UPDATE slots SET status = 'available' WHERE slot_id = ?").run(appt.slot_id);
@@ -732,6 +772,8 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
         recordAudit(cmd.conversation_id, 'cancel_confirmed', appt?.appointment_id ?? '', at);
         return result;
       });
+      if (releasedSlotId && calendar?.release) calendar.release(releasedSlotId);
+      return result;
     } catch (error) {
       if (error instanceof DomainError) {
         recordAudit(cmd.conversation_id, 'cancel_rejected', error.code, at);
@@ -759,13 +801,31 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
     if (conv.service && conv.service !== 'UNKNOWN' && newSlot.service !== conv.service) {
       return fail('service_mismatch', conv);
     }
+    let reservedNewSlot = false;
+    if (calendar) {
+      let reservation: CalendarReservation;
+      try {
+        reservation = calendar.reserve(newSlot.slot_id);
+      } catch {
+        reservation = { ok: false, code: 'timeout' };
+      }
+      if (!reservation.ok) {
+        return fail(reservation.code === 'timeout' ? 'calendar_timeout' : 'calendar_unavailable', conv);
+      }
+      reservedNewSlot = true;
+    }
     try {
-      return transaction(db, () => {
+      let releasedOldSlotId = '';
+      const result = transaction(db, () => {
         const st = getState(cmd.conversation_id);
         if (st !== 'BOOKED' && st !== 'REMINDER_SCHEDULED') throw new DomainError('invalid_state');
         const current = activeAppointment(cmd.conversation_id);
         if (!current) throw new DomainError('no_active_appointment');
         if (current.slot_id === cmd.slot_id) throw new DomainError('slot_unavailable');
+        const freshNewSlot = getSlotRow(cmd.slot_id);
+        if (!freshNewSlot) throw new DomainError('slot_not_found');
+        if (freshNewSlot.status !== 'available') throw new DomainError('slot_unavailable');
+        if (freshNewSlot.start_at_utc <= at) throw new DomainError('slot_in_past');
         const clash = db
           .prepare("SELECT appointment_id FROM appointments WHERE slot_id = ? AND status != 'CANCELLED' AND appointment_id != ?")
           .get(cmd.slot_id, current.appointment_id);
@@ -774,7 +834,8 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
         const newAppointmentId = makeId('ap');
         db.prepare(
           'INSERT INTO appointments (appointment_id, conversation_id, slot_id, service, status, booking_key, version, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        ).run(newAppointmentId, cmd.conversation_id, newSlot.slot_id, newSlot.service, 'BOOKED', cmd.request_id, 1, at, at);
+        ).run(newAppointmentId, cmd.conversation_id, newSlot.slot_id, freshNewSlot.service, 'BOOKED', `reschedule:${cmd.request_id}`, 1, at, at);
+        releasedOldSlotId = current.slot_id as string;
         db.prepare("UPDATE appointments SET status = 'CANCELLED', updated_at = ? WHERE appointment_id = ?").run(at, current.appointment_id);
         db.prepare("UPDATE reminders SET status = 'cancelled' WHERE appointment_id = ? AND status = 'pending'").run(current.appointment_id);
         db.prepare("UPDATE slots SET status = 'available' WHERE slot_id = ?").run(current.slot_id);
@@ -804,10 +865,17 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
         recordAudit(cmd.conversation_id, 'reschedule_confirmed', newAppointmentId, at);
         return result;
       });
+      if (reservedNewSlot && releasedOldSlotId && calendar?.release) calendar.release(releasedOldSlotId);
+      return result;
     } catch (error) {
+      if (reservedNewSlot && calendar?.release) calendar.release(newSlot.slot_id);
       if (error instanceof DomainError) {
         recordAudit(cmd.conversation_id, 'reschedule_rejected', error.code, at);
         return fail(error.code, getConvRow(cmd.conversation_id));
+      }
+      if (String((error as Error)?.message ?? '').includes('UNIQUE constraint failed')) {
+        recordAudit(cmd.conversation_id, 'reschedule_rejected', 'conflict', at);
+        return fail('conflict', getConvRow(cmd.conversation_id));
       }
       throw error;
     }
@@ -1009,7 +1077,7 @@ export function createFrontDesk(options: FrontDeskOptions = {}): FrontDesk {
           conversation_id: row.conversation_id,
           template_id: row.template_id,
           body: payload.body ?? '',
-          mode: 'test' as const,
+          mode: row.mode as 'test',
           status: row.status,
           attempts: Number(row.attempts),
         };

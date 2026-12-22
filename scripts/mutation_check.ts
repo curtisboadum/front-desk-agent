@@ -39,7 +39,7 @@ const MUTATIONS: Mutation[] = [
   {
     id: 'M2',
     name: 'remove slot uniqueness',
-    test: 'tests/booking.test.ts',
+    test: 'tests/adversarial.test.ts',
     edits: [
       {
         file: 'src/db.ts',
@@ -50,6 +50,11 @@ const MUTATIONS: Mutation[] = [
         file: 'src/controller.ts',
         find: "        if (clash) throw new DomainError('slot_unavailable');",
         replace: "        if (clash) { /* mutation: slot uniqueness removed */ }",
+      },
+      {
+        file: 'src/controller.ts',
+        find: "        if (freshSlot.status !== 'available') throw new DomainError('slot_unavailable');",
+        replace: "        if (freshSlot.status !== 'available') { /* mutation: slot status guard removed */ }",
       },
     ],
   },

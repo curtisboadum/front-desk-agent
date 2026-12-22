@@ -5,12 +5,12 @@ All claims below come from local synthetic runs in test mode. Paths are relative
 | Claim | Evidence | Result | Limit |
 | --- | --- | --- | --- |
 | Contract stays canonical and the generated fragment matches | `make workflow-check`, `tests/contract-parity.test.ts` | `workflows/contract.fragment.json matches 01_contract/conversation.state.json` | None known |
-| Full offline verification passes | `make verify` → `docs/evidence/final-verify.txt` | 65/65 tests, evals 28/28, mutation 3/3 killed, repository check OK | Offline only; no live provider |
+| Full offline verification passes | `make verify` → `docs/evidence/final-verify.txt` | 75/75 tests, evals 28/28, mutation 3/3 killed, repository check OK | Offline only; no live provider |
 | Scripted evals pass with zero forbidden outputs | `node evals/run_evals.ts --write` → `eval-report.json`, `docs/eval-report.md` | 28/28 passed, forbidden_output_count 0, handoff accuracy 1 (7 expected / 7 detected) | Deterministic synthetic conversations only |
 | Handoff guardrail cannot be removed without failing tests | `node scripts/mutation_check.ts` | M1 remove handoff guardrail KILLED | Mutation is textual source replacement on a temp copy |
 | Slot uniqueness cannot be removed without failing tests | `node scripts/mutation_check.ts` | M2 remove slot uniqueness KILLED | Same |
 | Reminder dedupe cannot be removed without failing tests | `node scripts/mutation_check.ts` | M3 remove reminder dedupe KILLED | Same |
-| Local latency measured | `node scripts/benchmark.ts` → `docs/eval-benchmark.json` | 200 iterations, 0 failed checks; medians: route+offer 0.160 ms, book 0.116 ms, tick24 0.092 ms, tick2 0.091 ms, complete 0.087 ms on Apple M4 Pro | In-memory SQLite, rules mode, not a production SLA |
+| Local latency measured | `node scripts/benchmark.ts` → `docs/eval-benchmark.json` | 200 iterations, 0 failed checks; medians: route+offer 0.156 ms, book 0.124 ms, tick24 0.091 ms, tick2 0.090 ms, complete 0.090 ms on Apple M4 Pro | In-memory SQLite, rules mode, not a production SLA |
 | n8n 2.50.17 imports, publishes and runs loopback webhooks | `make smoke-n8n` → `docs/evidence/fd05-n8n-smoke.txt` | import/publish ok; inbound `SLOT_OFFERED`; missed call text-back; error trigger dead letter `n8n:front-desk` | Loopback only, no auth, pinned local package |
 | Optional local Ollama classifier is gated and closed-schema | `ALLOW_REAL_MODEL=1 node scripts/smoke_ollama.ts` → `docs/evidence/fd05-ollama-smoke.txt` | qwen3:4b returned valid JSON for 3 samples; 16–24 s per call; one sample misclassified as CANCEL/HVAC | Advisory only; rules remain authoritative; daemon required |
 | Failure recovery: handoff notification and calendar timeout | `tests/adapters.test.ts` | Failed notify retained + retry sent; calendar timeout leaves `BOOKING_PENDING`, retry books once | Simulators only |

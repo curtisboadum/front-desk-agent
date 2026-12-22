@@ -131,6 +131,7 @@ export async function classifyWithOllama(
           { role: 'user', content: text },
         ],
       }),
+      redirect: 'error',
       signal: controller.signal,
     });
     if (!response.ok) {
@@ -152,13 +153,24 @@ export async function classifyWithOllama(
   }
 }
 
-// Rules first; optional model suggestion is advisory and falls back to rules on any error.
+export const GUARDRAIL_INTENTS: readonly string[] = [
+  'MEDICAL_QUESTION',
+  'EMERGENCY',
+  'HUMAN_REQUEST',
+  'OPT_OUT',
+];
+
+// Rules first; optional model suggestion is advisory, vetoed by rule guardrails
+// and falls back to rules on any error.
 export async function classifyComposite(
   text: string,
   options: OllamaClassifierOptions & { useOllama?: boolean } = {},
 ): Promise<ClassificationResult> {
   const rules = classifyRules(text);
   if (!options.useOllama) {
+    return rules;
+  }
+  if (GUARDRAIL_INTENTS.includes(rules.intent)) {
     return rules;
   }
   try {

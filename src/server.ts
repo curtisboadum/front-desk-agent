@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, extname, join, normalize, resolve } from 'node:path';
+import { dirname, extname, isAbsolute, join, normalize, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createFrontDesk } from './controller.ts';
 import type { FrontDesk, FrontDeskOptions } from './controller.ts';
@@ -99,7 +99,13 @@ async function readJson(req: IncomingMessage): Promise<{ ok: true; value: any } 
   }
 }
 
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1']);
+
 export function createFrontDeskServer(options: FrontDeskServerOptions = {}): FrontDeskServer {
+  const host = options.host ?? '127.0.0.1';
+  if (!LOOPBACK_HOSTS.has(host)) {
+    throw new Error('Front Desk Agent server must bind to a loopback host (127.0.0.1, localhost or ::1)');
+  }
   const desk = createFrontDesk(options);
   const demoDir = resolve(options.demoDir ?? join(ROOT, 'demo'));
   if (options.seedDemo) {
@@ -129,7 +135,8 @@ export function createFrontDeskServer(options: FrontDeskServerOptions = {}): Fro
       if (method === 'GET' && (pathname === '/demo' || pathname.startsWith('/demo/'))) {
         const rel = pathname === '/demo' || pathname === '/demo/' ? 'chat.html' : pathname.slice('/demo/'.length);
         const target = resolve(demoDir, normalize(rel));
-        if (!target.startsWith(demoDir) || !existsSync(target)) {
+        const relToDemo = relative(demoDir, target);
+        if (relToDemo.startsWith('..') || isAbsolute(relToDemo) || !existsSync(target)) {
           sendJson(res, 404, { ok: false, code: 'not_found' });
           return;
         }
@@ -227,17 +234,29 @@ export function createFrontDeskServer(options: FrontDeskServerOptions = {}): Fro
           return;
         }
         const value = body.value ?? {};
-        const record = desk.addDeadLetter(
-          typeof value.source === 'string' ? value.source : 'n8n-error',
-          typeof value.message === 'string' ? value.message : 'workflow error',
-          value.payload ?? null,
-        );
+        const source = typeof value.source === 'string' ? value.source.trim() : '';
+        const message = typeof value.message === 'string' ? value.message.trim() : '';
+        if (!source || source.length > 64 || !message || message.length > 500) {
+          sendJson(res, 400, { ok: false, code: 'invalid_dead_letter' });
+          return;
+        }
+        const payload = value.payload ?? null;
+        if (JSON.stringify(payload).length > 10_000) {
+          sendJson(res, 400, { ok: false, code: 'dead_letter_payload_too_large' });
+          return;
+        }
+        if (desk.listDeadLetters().length >= 500) {
+          sendJson(res, 429, { ok: false, code: 'dead_letter_cap_reached' });
+          return;
+        }
+        const record = desk.addDeadLetter(source, message, payload);
         sendJson(res, 201, { ok: true, deadLetter: record });
         return;
       }
       sendJson(res, 404, { ok: false, code: 'not_found' });
     } catch (error) {
-      sendJson(res, 500, { ok: false, code: 'internal_error', message: String((error as Error)?.message ?? error) });
+      console.error('front-desk server error:', error);
+      sendJson(res, 500, { ok: false, code: 'internal_error' });
     }
   });
 
@@ -247,7 +266,7 @@ export function createFrontDeskServer(options: FrontDeskServerOptions = {}): Fro
     listen(port?: number): Promise<{ port: number; url: string }> {
       return new Promise((resolveListen, rejectListen) => {
         server.once('error', rejectListen);
-        server.listen(port ?? options.port ?? 0, options.host ?? '127.0.0.1', () => {
+        server.listen(port ?? options.port ?? 0, host, () => {
           const address = server.address() as AddressInfo;
           resolveListen({ port: address.port, url: `http://127.0.0.1:${address.port}` });
         });

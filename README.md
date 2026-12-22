@@ -74,10 +74,10 @@ Requirements: Node 26 (built-ins only; no install step). macOS may need `DEVELOP
 
 | Measure | Result | Artifact |
 | --- | --- | --- |
-| Automated tests | 65/65 passing | `docs/evidence/final-verify.txt` |
+| Automated tests | 75/75 passing | `docs/evidence/final-verify.txt` |
 | Scripted evals | 28/28 passed, forbidden outputs 0, handoff accuracy 100% (7 expected / 7 detected) | `eval-report.json`, `docs/eval-report.md` |
 | Mutation checks | 3/3 killed (handoff guardrail, slot uniqueness, reminder dedupe) | `docs/evidence/final-verify.txt` |
-| Local in-memory benchmark (200 iterations, Apple M4 Pro, rules mode) | median: route+offer 0.160 ms, book 0.116 ms, reminders 0.092/0.091 ms, complete 0.087 ms | `docs/eval-benchmark.json` |
+| Local in-memory benchmark (200 iterations, Apple M4 Pro, rules mode) | median: route+offer 0.156 ms, book 0.124 ms, reminders 0.091/0.090 ms, complete 0.090 ms | `docs/eval-benchmark.json` |
 | n8n headless smoke (2.50.17) | import, publish, inbound webhook, missed-call webhook, error-trigger dead letter passed | `docs/evidence/fd05-n8n-smoke.txt` |
 | Demo video | 68.3s, 1280x720, 25 fps, H.264/AAC, narration + poster | `docs/media/demo.mp4` |
 
