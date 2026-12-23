@@ -41,3 +41,12 @@ Publish approved and executed under the owner's explicit "go" instruction for th
 - Public unauthenticated clean clone at `a8953d0`: `make verify` exit 0 — 78/78 tests, 28/28 evals, forbidden outputs 0, handoff accuracy 1 (7 expected / 7 detected), 3/3 mutations killed, repository check OK.
 - Changes: no-show recovery template now includes the test-mode rebook link (`https://front-desk.test/book?ref=<appointment_id>`); month-end/year-boundary and Europe/London spring/autumn DST reminder boundary tests added in `tests/time-edges.test.ts`. Total suite 78 tests.
 - Boundaries unchanged: local-first test mode, simulators only, synthetic fictional data, no live telephony/SMS/WhatsApp/CRM/production calendar, no human cold-read or usability study. Live production gaps are documented in `docs/production-readiness.md`.
+
+## Demo re-record (FD-11) — 23 December 2026
+
+- Commit `a3eddb5f91ff5d12ffc7a78758096246e1445a05` — "FD-11: re-record demo with ElevenLabs Curtis Clone voice". GitHub Pages build completed at 2026-12-23T14:11:41Z.
+- Live `/` returns 200 and is byte-identical to local `docs/index.html`: SHA-256 `f89d79a2057c5366af3d74e753bbe5d6583553a55b32b77092232f512e58f539`. Live copy includes "Watch the 85s demo" and "Curtis Clone narration".
+- Live `/media/demo.mp4` supports range requests (206) and is byte-identical to local `docs/media/demo.mp4`: 5,163,170 bytes, SHA-256 `76c5c78cb98726e078d01ddf6d322dd16f8f22b04ee39f7e3f4e326c8d64b8cf`, 85.08 s, 1760x990, 25 fps, H.264/AAC, 2,127 frames.
+- `make verify` exit 0: 78/78 tests, 28/28 evals, forbidden outputs 0, handoff accuracy 1, 3/3 mutations killed, repository check OK (`docs/evidence/demo-final-verify.txt`).
+- Narration: ElevenLabs `Curtis Clone` (`3BmJa2CD7Ot7CF2vo1Zy`, `eleven_multilingual_v2`), single 84.242 s generation. Old macOS `say` narration retired. QA and limits: `docs/evidence/demo-qa.md`.
+- Not used for any AY Automate application; this re-record is a portfolio demo replacement only.
