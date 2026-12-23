@@ -42,11 +42,11 @@ Publish approved and executed under the owner's explicit "go" instruction for th
 - Changes: no-show recovery template now includes the test-mode rebook link (`https://front-desk.test/book?ref=<appointment_id>`); month-end/year-boundary and Europe/London spring/autumn DST reminder boundary tests added in `tests/time-edges.test.ts`. Total suite 78 tests.
 - Boundaries unchanged: local-first test mode, simulators only, synthetic fictional data, no live telephony/SMS/WhatsApp/CRM/production calendar, no human cold-read or usability study. Live production gaps are documented in `docs/production-readiness.md`.
 
-## Demo re-record (FD-11) — 23 December 2026
+## Demo re-record and working-skeleton framing (FD-11 / FD-12) — 23 December 2026
 
-- Re-recorded demo with voice narration; live page and media reflect the FD-11 commits on main.
-- Live `/` returns 200 and is byte-identical to local `docs/index.html`. Live copy includes "Watch the 85s demo", release v1.0.1 and the transcript link.
-- Live `/media/demo.mp4` supports range requests (206) and is byte-identical to local `docs/media/demo.mp4`: 85.08 s, 1760x990, 25 fps, H.264/AAC, 2,127 frames. Narration audio is byte-identical to local (1,348,797 bytes).
+- Re-recorded demo with voice narration and reframed the public page around a **working skeleton** and a six-area production path. Current commit `dc5e3d2b1abaaae2953e9c207301c99bc2f6e45c`; GitHub Pages build completed 2026-12-23T14:49:12Z.
+- Live `/` returns 200 and is byte-identical to local `docs/index.html`: SHA-256 `b0435070bc7d7dfc389c9abd5320381e568377e89488d5ecb64d9a05b523ade6`. Live copy includes "Watch the 101s demo", "A working skeleton you can build on", the six production-path cards, release v1.0.1 and the transcript link.
+- Live `/media/demo.mp4` supports range requests (206) and is byte-identical to local `docs/media/demo.mp4`: 100.56 s, 1760x990, 25 fps, H.264/AAC, 2,514 frames, 5,992,366 bytes, SHA-256 `a321664c9624f4cd13307322cd0f1c0f64f1235e902d0830ef3267b303b906fe`. Narration audio is byte-identical to local (1,597,065 bytes, SHA-256 `e43b36181f981156f7bf9ee0c3a7e06fc0480bfb976fb4b1f72cb29e8912f6cf`).
+- The closing video panel and the public page list what is built now and what still needs work before production: live telephony/SMS/WhatsApp delivery, a production calendar, operator sign-in and access control, hosted database and backups, privacy/DPIA and clinical governance, and load testing, monitoring and an on-call owner.
 - `make verify` exit 0: 78/78 tests, 28/28 evals, forbidden outputs 0, handoff accuracy 1, 3/3 mutations killed, repository check OK (`docs/evidence/demo-final-verify.txt`).
-- QA and limits: `docs/evidence/demo-qa.md`.
-- Not used for any AY Automate application; this re-record is a portfolio demo replacement only.
+- QA and limits: `docs/evidence/demo-qa.md`. Not used for any AY Automate application; this remains a local test-mode foundation only.
