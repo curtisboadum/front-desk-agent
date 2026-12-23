@@ -16,7 +16,7 @@ Voice narration. Local test mode. Synthetic data only.
   demo, with synthetic data
   throughout.
 
-[00:15]
+[00:14]
   A patient asks
   for a botox filler
   appointment.
@@ -33,12 +33,12 @@ Voice narration. Local test mode. Synthetic data only.
   inbox, never sent
   to a real phone.
 
-[00:34]
+[00:32]
   When the 24-hour reminder
   tick runs, it sends
   once.
 
-[00:38]
+[00:36]
   Rescheduling moves
   the booking, frees
   the old slot,
@@ -47,7 +47,7 @@ Voice narration. Local test mode. Synthetic data only.
   Cancelling frees the slot
   and suppresses them.
 
-[00:47]
+[00:46]
   Then the conversation
   gets harder.
   A medical question
@@ -58,11 +58,11 @@ Voice narration. Local test mode. Synthetic data only.
   and gives no diagnosis
   or advice.
 
-[00:57]
+[00:56]
   A missed call gets
   one text-back.
 
-[01:00]
+[00:59]
   Two unclear messages get
   one clarifying question,
   then a person takes
@@ -70,14 +70,26 @@ Voice narration. Local test mode. Synthetic data only.
 
 [01:05]
   Behind the page
-  are a contract-driven
+  is a contract-driven
   state machine, SQLite
   transactions, idempotency
   keys, an n8n workflow,
   and twenty-eight
   evaluation conversations.
-  Every outbound message
-  stays in test mode.
-  It's a portfolio demo,
-  not a production
-  receptionist.
+  Treat this
+  as a working skeleton:
+  a foundation to build
+  on.
+  To take it
+  to production, connect
+  live telephony
+  and messaging, a real
+  calendar, operator
+  sign-in and access
+  control, hosted storage
+  with backups, privacy
+  and clinical review,
+  and monitoring
+  with an on-call owner.
+  Outbound messages here
+  stay in test mode.

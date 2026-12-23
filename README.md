@@ -1,11 +1,11 @@
 # Front Desk Agent
 
-A local-first after-hours front desk for missed calls, service routing, appointment booking and recovery. It is a **test-mode portfolio demo**: every message, call and calendar slot is synthetic, outbound messages go to a local test inbox, and no live telephony, SMS, WhatsApp or production calendar is connected.
+A local-first **working skeleton** for an after-hours front desk: missed calls, service routing, appointment booking and recovery. The workflow, rules, state machine and tests are built as a foundation to extend. It is currently a **test-mode demo**: every message, call and calendar slot is synthetic, outbound messages go to a local test inbox, and no live telephony, SMS, WhatsApp or production calendar is connected.
 
 - Live page: https://curtisboadum.github.io/front-desk-agent/
 - Repository: https://github.com/curtisboadum/front-desk-agent
 - Release: https://github.com/curtisboadum/front-desk-agent/releases/tag/v1.0.1
-- Demo video (85.1s): `docs/media/demo.mp4`
+- Demo video (100.6s): `docs/media/demo.mp4`
 
 ## 90-second path
 
@@ -41,6 +41,10 @@ A local-first after-hours front desk for missed calls, service routing, appointm
 | Optional Google Calendar test adapter | Disabled by default; requires explicit gate and test calendar id; no live run claimed |
 | Live telephony, SMS, WhatsApp, Respond.io, real patient data, EMR, clinical advice | **Unverified/absent** |
 | Human usability study or human cold-read | **Absent**; walkthrough and evidence provided instead |
+
+## Working skeleton, not a live service
+
+This repository is the foundation. The contract, guardrails, booking rules, SQLite state, n8n workflows, evals and local test page are built and verified. A production launch still needs live telephony/SMS/WhatsApp delivery, a real calendar connection, operator authentication and roles, HTTPS hosting with database backups, privacy/DPIA and clinical governance, and load testing, monitoring and an on-call owner. The full list is in [docs/production-readiness.md](docs/production-readiness.md).
 
 ## Commands
 
@@ -81,7 +85,7 @@ Requirements: Node 26 (built-ins only; no install step). `npm run verify`, `npm 
 | Mutation checks | 3/3 killed (handoff guardrail, slot uniqueness, reminder dedupe) | `docs/evidence/final-verify.txt` |
 | Local in-memory benchmark (200 iterations, Apple M4 Pro, rules mode) | median: route+offer 0.156 ms, book 0.124 ms, reminders 0.091/0.090 ms, complete 0.090 ms | `docs/eval-benchmark.json` |
 | n8n headless smoke (2.50.17) | import, publish, inbound webhook, missed-call webhook, error-trigger dead letter passed | `docs/evidence/fd05-n8n-smoke.txt` |
-| Demo video | 85.08s, 1760x990, 25 fps, H.264/AAC, voice narration, 4-word caption rail + poster | `docs/media/demo.mp4` |
+| Demo video | 100.56s, 1760x990, 25 fps, H.264/AAC, voice narration, 4-word caption rail + poster | `docs/media/demo.mp4` |
 
 Benchmarks are local in-memory SQLite timings for synthetic traffic, not a production SLA. See `docs/limits.md`.
 

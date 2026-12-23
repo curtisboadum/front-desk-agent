@@ -29,6 +29,6 @@
   },
   {
     "section": 8,
-    "text": "Behind the page are a contract-driven state machine, SQLite transactions, idempotency keys, an n8n workflow, and twenty-eight evaluation conversations. Every outbound message stays in test mode. It's a portfolio demo, not a production receptionist."
+    "text": "Behind the page is a contract-driven state machine, SQLite transactions, idempotency keys, an n8n workflow, and twenty-eight evaluation conversations. Treat this as a working skeleton: a foundation to build on. To take it to production, connect live telephony and messaging, a real calendar, operator sign-in and access control, hosted storage with backups, privacy and clinical review, and monitoring with an on-call owner. Outbound messages here stay in test mode."
   }
 ]

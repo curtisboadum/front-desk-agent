@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Front Desk Agent · Local-first after-hours front desk demo</title>
+<title>Front Desk Agent · A working skeleton for after-hours booking</title>
 <style>
   :root {
     --paper: #f4f1e8; --card: #fffdf8; --ink: #17211d; --muted: #5c6a62; --line: #d8d3c4;
@@ -112,6 +112,7 @@
       <a href="#demo">Demo video</a>
       <a href="#replay">Recorded replay</a>
       <a href="#evidence">Evidence</a>
+      <a href="#production">Production path</a>
       <a href="#limits">Limits</a>
       <a href="https://github.com/curtisboadum/front-desk-agent">GitHub</a>
     </div>
@@ -120,11 +121,11 @@
   <header class="hero">
     <div>
       <span class="pill test">TEST MODE · SYNTHETIC DATA</span>
-      <span class="pill mode">SIMULATORS ONLY</span>
+      <span class="pill mode">WORKING SKELETON</span>
       <h1>An after-hours front desk that never improvises.</h1>
-      <p class="lede">Front Desk Agent handles missed calls, routes services, books and moves appointments, sends deduped reminders, recovers no-shows and hands medical or emergency messages to a person. Local-first, SQLite-backed, allowlisted templates only.</p>
+      <p class="lede">A local-first foundation for an after-hours front desk. It already handles missed calls, routes services, books and moves appointments, sends deduped reminders and hands medical or emergency messages to a person. Treat it as a working skeleton: the workflow and rules are built, and live channels, a production calendar, auth, hosting and compliance still need connecting.</p>
       <div class="cta">
-        <a class="btn primary" href="#demo">Watch the 85s demo</a>
+        <a class="btn primary" href="#demo">Watch the 101s demo</a>
         <a class="btn" href="#replay">Open recorded replay</a>
         <a class="btn" href="https://github.com/curtisboadum/front-desk-agent">View repository</a>
       </div>
@@ -145,7 +146,7 @@
     <div class="stat" role="listitem"><b>0</b><span>Forbidden outputs</span></div>
     <div class="stat" role="listitem"><b>3/3</b><span>Mutations killed</span></div>
     <div class="stat" role="listitem"><b>78</b><span>Tests passing</span></div>
-    <div class="stat" role="listitem"><b>85.1s</b><span>Captured demo</span></div>
+    <div class="stat" role="listitem"><b>100.6s</b><span>Captured demo</span></div>
   </div>
 
   <section id="demo">
@@ -156,7 +157,7 @@
         <source src="media/demo.mp4" type="video/mp4" />
       </video>
       <div class="video-cap">
-        <span>85.1s · 1760x990 · H.264/AAC · real capture of the local test-mode demo</span>
+        <span>100.6s · 1760x990 · H.264/AAC · real capture of the local test-mode demo</span>
         <a href="demo.md" style="color:#bfe3d7">Demo notes</a> · <a href="media/demo-transcript.txt" style="color:#bfe3d7">Transcript</a>
       </div>
     </div>
@@ -238,6 +239,21 @@
     </div>
   </section>
 
+  <section id="production">
+    <p class="kicker">Production path</p>
+    <h2>A working skeleton you can build on</h2>
+    <p class="muted" style="max-width:820px;margin-bottom:14px">The workflow, rules and tests are here. This is a foundation, not a finished production service. Before it can face real customers, these areas still need to be built, connected and signed off.</p>
+    <div class="grid3">
+      <div class="card"><h3>1 · Live channels</h3><p>Connect telephony, SMS and/or WhatsApp through a provider. Add sender IDs, phone numbers, webhook signature checks, delivery receipts, retries, rate limits and opt-out compliance.</p></div>
+      <div class="card"><h3>2 · Production calendar</h3><p>Replace the local calendar simulator with your real calendar system. Start with a dedicated test calendar, then agree the production calendar policy and ownership.</p></div>
+      <div class="card"><h3>3 · Hosting and data</h3><p>Run behind HTTPS with a managed database or encrypted volume, backups and restore drills, retention rules, structured logs and alerting.</p></div>
+      <div class="card"><h3>4 · Operator access</h3><p>Add sign-in, session or API tokens, role-based access and an audit trail for staff actions. The current server and n8n webhooks are loopback-only and unauthenticated.</p></div>
+      <div class="card"><h3>5 · Privacy and clinical safety</h3><p>Complete privacy and DPIA review, data-processing agreements, clinical governance, accessibility checks and human usability testing before any real patient data is used.</p></div>
+      <div class="card"><h3>6 · Scale and support</h3><p>Run load and soak tests, set metrics and alerts, and name an on-call owner with a live runbook. Local benchmark timings are not a production SLA.</p></div>
+    </div>
+    <p class="muted" style="margin-top:12px;font-size:13.5px">Full gap list and evidence: <a href="production-readiness.md">production-readiness.md</a>.</p>
+  </section>
+
   <section id="shots">
     <p class="kicker">Screenshots</p>
     <h2>From the captured run</h2>
@@ -251,14 +267,14 @@
 
   <section id="limits">
     <p class="kicker">Boundaries</p>
-    <h2>What this is not</h2>
+    <h2>What this is, and what comes next</h2>
     <div class="card">
-      <p>This is a local-first, test-mode portfolio demo. It does not connect to live telephony, SMS, WhatsApp or a production calendar. It has no real patient data, EMR, clinical advice or multilingual clinical review. The optional Ollama classifier is off by default and advisory only; a local smoke misclassified one of three samples and took 16–24 s per call. No human usability study or human cold-read was run. Latency numbers are local in-memory SQLite measurements, not a production SLA. Read <a href="limits.md">limits.md</a> and <a href="security.md">security.md</a>.</p>
+      <p><strong>This is a working skeleton and a local-first, test-mode foundation, not a finished production receptionist.</strong> It does not yet connect to live telephony, SMS, WhatsApp or a production calendar. It has no real patient data, EMR, clinical advice or multilingual clinical review. The optional Ollama classifier is off by default and advisory only; a local smoke misclassified one of three samples and took 16–24 s per call. No human usability study or human cold-read was run. Latency numbers are local in-memory SQLite measurements, not a production SLA. The production path is listed above and in <a href="production-readiness.md">production-readiness.md</a>; detailed boundaries are in <a href="limits.md">limits.md</a> and <a href="security.md">security.md</a>.</p>
     </div>
   </section>
 
   <footer>
-    <span>Front Desk Agent · MIT licence · synthetic data · test mode only</span>
+    <span>Front Desk Agent · working skeleton · MIT licence · synthetic data · test mode only</span>
     <span><a href="https://github.com/curtisboadum/front-desk-agent/releases/tag/v1.0.1">Release v1.0.1</a> · <a href="https://github.com/curtisboadum/front-desk-agent">GitHub</a></span>
   </footer>
 </div>

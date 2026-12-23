@@ -1,5 +1,7 @@
 # Limits and unverified capabilities
 
+Front Desk Agent is a working skeleton and test-mode foundation. The rules and local workflow are built; the items below still stand between this repository and a live production service.
+
 - **No live channels**: no live telephony, SMS, WhatsApp, Respond.io or GoHighLevel integration. Messaging and telephony are simulators/test inbox only; every outbox message is mode `test`.
 - **No real data**: no real patient, customer or clinical data; synthetic fictional UK numbers only. No EMR, diagnosis, treatment or clinical advice is offered.
 - **No production calendar**: the default calendar is a local SQLite simulator. The optional Google Calendar test adapter is disabled by default, requires `ALLOW_GOOGLE_TEST_CALENDAR=1` plus a test calendar id and token, and no live Google run is claimed.

@@ -1,12 +1,12 @@
 {
   "fps": 25,
-  "frames": 2127,
+  "frames": 2514,
   "t0Frame": 29,
-  "sourceFrames": 1637,
-  "evidenceFrame": 1637,
-  "evidenceFrames": 490,
+  "sourceFrames": 1631,
+  "evidenceFrame": 1631,
+  "evidenceFrames": 883,
   "t0": 1.16,
-  "videoSha256": "6f620d73b1141c3e088bc0ece7982ae34d9f9bd38181309cc759a3d32f2821a6",
+  "videoSha256": "a321664c9624f4cd13307322cd0f1c0f64f1235e902d0830ef3267b303b906fe",
   "railFonts": [
     "60px"
   ]

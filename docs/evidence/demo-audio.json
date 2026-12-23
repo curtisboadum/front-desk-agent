@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T13:56:20.449Z",
+  "generatedAt": "2026-12-23T14:45:41.152Z",
   "settings": {
     "stability": 0.6,
     "similarity_boost": 0.9,
@@ -8,18 +8,20 @@
     "speed": 1.1
   },
   "request": {
-    "characters": 1177
+    "characters": 1395,
+    "requestId": "sXibDeJO1ql9liCMklz0"
   },
   "file": {
     "path": "docs/media/demo-narration.mp3",
-    "bytes": 1348797,
-    "sha256": "2ca6d6b9bb5ee3ebc980f336cdb129db8e8bf0f9d9ae343583872183cd416e25",
-    "durationSeconds": 84.242
+    "bytes": 1597065,
+    "sha256": "e43b36181f981156f7bf9ee0c3a7e06fc0480bfb976fb4b1f72cb29e8912f6cf",
+    "durationSeconds": 99.753
   },
   "label": "Voiceover generated for the 2026-12-23 Front Desk Agent demo.",
   "alignment": {
     "path": "docs/evidence/demo-alignment.json",
-    "characters": 1177,
-    "endSeconds": 84.242
+    "characters": 1395,
+    "startSeconds": 0,
+    "endSeconds": 99.752
   }
 }

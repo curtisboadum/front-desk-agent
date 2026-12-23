@@ -8,7 +8,7 @@
             "width": 1760,
             "height": 990,
             "r_frame_rate": "25/1",
-            "nb_frames": "2127"
+            "nb_frames": "2514"
         },
         {
             "index": 1,
@@ -18,12 +18,12 @@
             "sample_rate": "48000",
             "channels": 2,
             "r_frame_rate": "0/0",
-            "nb_frames": "3990"
+            "nb_frames": "4715"
         }
     ],
     "format": {
-        "duration": "85.080000",
-        "size": "5163225",
-        "bit_rate": "485493"
+        "duration": "100.560000",
+        "size": "5992366",
+        "bit_rate": "476719"
     }
 }

@@ -8,4 +8,4 @@ When the 24-hour reminder tick runs, it sends once. Rescheduling moves the booki
 
 Then the conversation gets harder. A medical question arrives. The guardrail stops the booking, opens a handoff ticket, and gives no diagnosis or advice. A missed call gets one text-back. Two unclear messages get one clarifying question, then a person takes over.
 
-Behind the page are a contract-driven state machine, SQLite transactions, idempotency keys, an n8n workflow, and twenty-eight evaluation conversations. Every outbound message stays in test mode. It's a portfolio demo, not a production receptionist.
+Behind the page is a contract-driven state machine, SQLite transactions, idempotency keys, an n8n workflow, and twenty-eight evaluation conversations. Treat this as a working skeleton: a foundation to build on. To take it to production, connect live telephony and messaging, a real calendar, operator sign-in and access control, hosted storage with backups, privacy and clinical review, and monitoring with an on-call owner. Outbound messages here stay in test mode.

@@ -42,8 +42,8 @@ const ICONS = {
   7: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M12 12a4 4 0 1 1 6 3.5c-1.2.8-2 1.3-2 2.5"/><circle cx="16" cy="23" r="1" fill="currentColor" stroke="none"/></svg>',
   8: '<svg viewBox="0 0 32 32"><ellipse cx="16" cy="8" rx="9" ry="4"/><path d="M7 8v8c0 2.2 4 4 9 4s9-1.8 9-4V8M7 16v8c0 2.2 4 4 9 4s9-1.8 9-4v-8"/></svg>'
 };
-const STEP_NAMES = ['The after-hours gap','Route and book','Reminders','Change or cancel','Guardrails','Missed calls','One more chance','Behind the page'];
-const PILLS = {1:'Local test mode · synthetic data',2:'Local test mode · synthetic data',3:'Local test mode · synthetic data',4:'Local test mode · synthetic data',5:'Guardrails fire before booking',6:'Missed call · test inbox',7:'Clarify once · then hand off',8:'What runs behind the page'};
+const STEP_NAMES = ['The after-hours gap','Route and book','Reminders','Change or cancel','Guardrails','Missed calls','One more chance','The foundation and the path'];
+const PILLS = {1:'Local test mode · synthetic data',2:'Local test mode · synthetic data',3:'Local test mode · synthetic data',4:'Local test mode · synthetic data',5:'Guardrails fire before booking',6:'Missed call · test inbox',7:'Clarify once · then hand off',8:'Working skeleton · production path'};
 window.renderRail = ({ caption, section, closing }) => {
   const sec = Math.max(1, Math.min(8, Number(section) || 1));
   document.getElementById('pill').textContent = closing ? 'Front Desk Agent · portfolio demo' : PILLS[sec];
@@ -54,7 +54,7 @@ window.renderRail = ({ caption, section, closing }) => {
   let size = 60;
   cap.style.fontSize = size + 'px';
   while (size > 38 && cap.scrollHeight > 336) { size -= 2; cap.style.fontSize = size + 'px'; }
-  document.getElementById('step-label').textContent = closing ? 'Local test mode · no live telephony' : `Step ${String(sec).padStart(2,'0')} of 08 · ${STEP_NAMES[sec - 1]}`;
+  document.getElementById('step-label').textContent = closing ? 'Working skeleton · test mode only' : `Step ${String(sec).padStart(2,'0')} of 08 · ${STEP_NAMES[sec - 1]}`;
   document.getElementById('dots').innerHTML = Array.from({ length: 8 }, (_, i) => `<i class="${i < sec ? 'on' : ''}"></i>`).join('');
   return { caption: cap.textContent, section: sec, fontSize: size };
 };
@@ -65,7 +65,7 @@ window.renderPanel = ({ caption, section, closing, inactive }) => {
   const cap = document.getElementById('caption');
   cap.textContent = caption || '';
   cap.classList.toggle('empty', !caption);
-  document.getElementById('step-label').textContent = closing ? 'Local test mode · synthetic data only' : (inactive ? `Step ${String(sec).padStart(2,'0')} of 08 · ${STEP_NAMES[sec - 1]}` : 'Recording call preview');
+  document.getElementById('step-label').textContent = closing ? 'Working skeleton · test mode only' : (inactive ? `Step ${String(sec).padStart(2,'0')} of 08 · ${STEP_NAMES[sec - 1]}` : 'Recording call preview');
   document.getElementById('dots').innerHTML = Array.from({ length: 8 }, (_, i) => `<i class="${i < sec ? 'on' : ''}"></i>`).join('');
 };
 window.measureRail = () => {
