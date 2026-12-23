@@ -16,7 +16,7 @@ This project is a portfolio demonstration for a clinic or home-services front de
 
 - **Occupied slot was never offered again.** The first double-booking eval booked slot A from conversation A before conversation B sent an inbound message. Conversation B saw no available slot, stayed in `COLLECTING` and received `invalid_state` instead of a slot conflict. The race case was rewritten so both conversations are offered the slot before either books; the second booking is now rejected with `slot_unavailable` and exactly one appointment and one `appointment.booked` event remain.
 - **Local model suggestion is not routing.** The optional `qwen3:4b` smoke returned valid closed-schema JSON but classified "Can I speak to a human receptionist please?" as `CANCEL`/`HVAC` in one run (16–24 s per call). The controller therefore stays rules-first; the model path is advisory, gated off by default and falls back to rules.
-- **Demo layout overflowed the recording viewport.** The first recording scrolled the page during actions. The panels were capped to the viewport with internal scrolling, lists were capped and the page was re-captured so the header and state remain visible throughout the 68.3 s demo.
+- **Demo layout overflowed the recording viewport.** The first recording scrolled the page during actions. The panels were capped to the viewport with internal scrolling, lists were capped and the page was re-captured so the header and state remain visible throughout the 68.3 s demo. The 23 December re-record kept the same capped panels in a 1760x990 frame with a caption rail.
 
 ## What the evidence shows
 

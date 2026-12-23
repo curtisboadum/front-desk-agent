@@ -1,3 +1,3 @@
 76c5c78cb98726e078d01ddf6d322dd16f8f22b04ee39f7e3f4e326c8d64b8cf  docs/media/demo.mp4
 4b31d0d59c567917f6adb4814fe0d7a8ca69893b2611aa2131e631e639139ede  docs/media/poster.jpg
-1d4aae415cc994ed09fd5f1caf4242a7845905f190ddeae992230048d014d705  docs/media/demo-narration.mp3
+2ca6d6b9bb5ee3ebc980f336cdb129db8e8bf0f9d9ae343583872183cd416e25  docs/media/demo-narration.mp3

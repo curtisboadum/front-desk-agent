@@ -4,7 +4,7 @@
 
 - `docs/media/demo.mp4` — 85.08 s, 1760x990, 25 fps, H.264 High / AAC LC 48 kHz stereo, 5,163,170 bytes, 2,127 frames. SHA-256 `76c5c78cb98726e078d01ddf6d322dd16f8f22b04ee39f7e3f4e326c8d64b8cf`.
 - `docs/media/poster.jpg` — frame from the final cut at the booked state. SHA-256 `4b31d0d59c567917f6adb4814fe0d7a8ca69893b2611aa2131e631e639139ede`.
-- `docs/media/demo-narration.mp3` — ElevenLabs `Curtis Clone`, 84.242 s. SHA-256 `1d4aae415cc994ed09fd5f1caf4242a7845905f190ddeae992230048d014d705`.
+- `docs/media/demo-narration.mp3` — ElevenLabs `Curtis Clone`, 84.242 s, 1,348,797 bytes. SHA-256 `2ca6d6b9bb5ee3ebc980f336cdb129db8e8bf0f9d9ae343583872183cd416e25` (the API-returned MP3 recorded in `demo-audio.json`).
 - `docs/media/demo-narration.txt` — reviewed narration script.
 - `docs/media/demo.vtt`, `docs/media/demo-captions.json`, `docs/media/demo-transcript.txt` — 64 cues, at most four words per cue, minimum cue 0.72 s; timing from the ElevenLabs character alignment (maximum start offset -0.099 s after the readability adjustment).
 - `docs/media/demo-sections.json` — exact section texts used for cue grouping; joined text matches the ElevenLabs alignment text.

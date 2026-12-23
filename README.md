@@ -4,7 +4,7 @@ A local-first after-hours front desk for missed calls, service routing, appointm
 
 - Live page: https://curtisboadum.github.io/front-desk-agent/
 - Repository: https://github.com/curtisboadum/front-desk-agent
-- Release: https://github.com/curtisboadum/front-desk-agent/releases/tag/v1.0.0
+- Release: https://github.com/curtisboadum/front-desk-agent/releases/tag/v1.0.1
 - Demo video (85.1s): `docs/media/demo.mp4`
 
 ## 90-second path
