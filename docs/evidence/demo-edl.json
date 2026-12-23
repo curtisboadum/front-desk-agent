@@ -1,0 +1,13 @@
+{
+  "fps": 25,
+  "frames": 2127,
+  "t0Frame": 29,
+  "sourceFrames": 1637,
+  "evidenceFrame": 1637,
+  "evidenceFrames": 490,
+  "t0": 1.16,
+  "videoSha256": "108b5c7ff5dd66bfff37adaf85bc3f0f5c1a884b4d21de9a2641aa524ca881c8",
+  "railFonts": [
+    "60px"
+  ]
+}

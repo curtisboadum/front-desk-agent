@@ -1,1 +1,11 @@
-Most front desks go quiet after hours. This is the Front Desk Agent: a local-first, test-mode demo for missed calls, bookings and handoffs. Every message here is synthetic. A patient asks to book a botox filler appointment. The agent routes the service, checks slot availability and offers times. One click books the slot, with a confirmation and reminders scheduled. A reminder tick sends one test-mode reminder, deduplicated. Rescheduling moves the booking atomically and frees the old slot. Cancelling frees the slot and suppresses every reminder. Now a medical question arrives. The guardrail fires immediately: handoff required, a handoff ticket is created, and no booking or advice is possible. A missed call produces one text-back and one callback task, deduplicated by call id. Two unclear turns are allowed; after that, the agent hands off to a person. The repository includes twenty-eight scripted evaluations, a mutation check killing three broken invariants, and an n8n workflow smoke. Every outbound message stays in test mode: no live SMS, telephony or calendar. A portfolio demo, not a production receptionist.
+Most front desks go quiet after hours. A patient still sends a message, and if nothing answers, that booking goes somewhere else.
+
+This is Front Desk Agent. It's a local test-mode demo, with synthetic data throughout.
+
+A patient asks for a botox filler appointment. The agent reads the request, routes it to the right service, and offers only open slots. One click books the appointment. The confirmation and reminders are written to a local test inbox, never sent to a real phone.
+
+When the 24-hour reminder tick runs, it sends once. Rescheduling moves the booking, frees the old slot, and carries the reminders across. Cancelling frees the slot and suppresses them.
+
+Then the conversation gets harder. A medical question arrives. The guardrail stops the booking, opens a handoff ticket, and gives no diagnosis or advice. A missed call gets one text-back. Two unclear messages get one clarifying question, then a person takes over.
+
+Behind the page are a contract-driven state machine, SQLite transactions, idempotency keys, an n8n workflow, and twenty-eight evaluation conversations. Every outbound message stays in test mode. It's a portfolio demo, not a production receptionist.

@@ -5,7 +5,7 @@ A local-first after-hours front desk for missed calls, service routing, appointm
 - Live page: https://curtisboadum.github.io/front-desk-agent/
 - Repository: https://github.com/curtisboadum/front-desk-agent
 - Release: https://github.com/curtisboadum/front-desk-agent/releases/tag/v1.0.0
-- Demo video (68.3s): `docs/media/demo.mp4`
+- Demo video (85.1s): `docs/media/demo.mp4`
 
 ## 90-second path
 
@@ -81,7 +81,7 @@ Requirements: Node 26 (built-ins only; no install step). `npm run verify`, `npm 
 | Mutation checks | 3/3 killed (handoff guardrail, slot uniqueness, reminder dedupe) | `docs/evidence/final-verify.txt` |
 | Local in-memory benchmark (200 iterations, Apple M4 Pro, rules mode) | median: route+offer 0.156 ms, book 0.124 ms, reminders 0.091/0.090 ms, complete 0.090 ms | `docs/eval-benchmark.json` |
 | n8n headless smoke (2.50.17) | import, publish, inbound webhook, missed-call webhook, error-trigger dead letter passed | `docs/evidence/fd05-n8n-smoke.txt` |
-| Demo video | 68.3s, 1280x720, 25 fps, H.264/AAC, narration + poster | `docs/media/demo.mp4` |
+| Demo video | 85.08s, 1760x990, 25 fps, H.264/AAC, ElevenLabs Curtis Clone narration, 4-word caption rail + poster | `docs/media/demo.mp4` |
 
 Benchmarks are local in-memory SQLite timings for synthetic traffic, not a production SLA. See `docs/limits.md`.
 

@@ -1,0 +1,272 @@
+{
+  "fps": 25,
+  "size": {
+    "width": 1320,
+    "height": 990
+  },
+  "evidenceSection": 8,
+  "evidenceAtSeconds": 65.48,
+  "evidenceFrame": 1637,
+  "captionsFile": "docs/media/demo-captions.json",
+  "actions": [
+    {
+      "name": "focus-brand",
+      "at": 1.2,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:06:02.865Z",
+      "finishedAt": "2026-12-23T14:06:02.868Z"
+    },
+    {
+      "name": "focus-intro",
+      "at": 9.05,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:06:10.715Z",
+      "finishedAt": "2026-12-23T14:06:10.717Z"
+    },
+    {
+      "name": "focus-notice",
+      "at": 11.1,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:12.764Z",
+      "finishedAt": "2026-12-23T14:06:12.766Z"
+    },
+    {
+      "name": "clear-intro-focus",
+      "at": 14.45,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:16.114Z",
+      "finishedAt": "2026-12-23T14:06:16.115Z"
+    },
+    {
+      "name": "cursor-book-botox",
+      "at": 15.18,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:16.844Z",
+      "finishedAt": "2026-12-23T14:06:16.845Z"
+    },
+    {
+      "name": "click-book-botox",
+      "at": 15.68,
+      "lateMs": 0,
+      "startedAt": "2026-12-23T14:06:17.343Z",
+      "finishedAt": "2026-12-23T14:06:17.434Z"
+    },
+    {
+      "name": "focus-conversation",
+      "at": 19.1,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:06:20.765Z",
+      "finishedAt": "2026-12-23T14:06:20.767Z"
+    },
+    {
+      "name": "focus-slots",
+      "at": 22.82,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:24.484Z",
+      "finishedAt": "2026-12-23T14:06:24.485Z"
+    },
+    {
+      "name": "cursor-book-slot",
+      "at": 25.02,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:26.684Z",
+      "finishedAt": "2026-12-23T14:06:26.684Z"
+    },
+    {
+      "name": "click-book-slot",
+      "at": 25.52,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:06:27.185Z",
+      "finishedAt": "2026-12-23T14:06:27.237Z"
+    },
+    {
+      "name": "focus-state-booked",
+      "at": 26.3,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:06:27.965Z",
+      "finishedAt": "2026-12-23T14:06:27.966Z"
+    },
+    {
+      "name": "focus-outbox-booked",
+      "at": 27.64,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:29.304Z",
+      "finishedAt": "2026-12-23T14:06:29.305Z"
+    },
+    {
+      "name": "cursor-tick-24h",
+      "at": 33.690000000000005,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:35.354Z",
+      "finishedAt": "2026-12-23T14:06:35.354Z"
+    },
+    {
+      "name": "click-tick-24h",
+      "at": 34.36,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:06:36.025Z",
+      "finishedAt": "2026-12-23T14:06:36.070Z"
+    },
+    {
+      "name": "focus-outbox-reminder",
+      "at": 35.24,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:36.904Z",
+      "finishedAt": "2026-12-23T14:06:36.904Z"
+    },
+    {
+      "name": "cursor-reschedule",
+      "at": 37.93,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:06:39.595Z",
+      "finishedAt": "2026-12-23T14:06:39.596Z"
+    },
+    {
+      "name": "click-reschedule",
+      "at": 38.58,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:40.244Z",
+      "finishedAt": "2026-12-23T14:06:40.287Z"
+    },
+    {
+      "name": "focus-state-rescheduled",
+      "at": 39.33,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:40.994Z",
+      "finishedAt": "2026-12-23T14:06:40.995Z"
+    },
+    {
+      "name": "cursor-cancel",
+      "at": 43.56,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:45.224Z",
+      "finishedAt": "2026-12-23T14:06:45.225Z"
+    },
+    {
+      "name": "click-cancel",
+      "at": 44.26,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:45.924Z",
+      "finishedAt": "2026-12-23T14:06:45.969Z"
+    },
+    {
+      "name": "focus-state-cancelled",
+      "at": 44.81,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:46.474Z",
+      "finishedAt": "2026-12-23T14:06:46.475Z"
+    },
+    {
+      "name": "new-conversation-medical",
+      "at": 46.82,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:48.484Z",
+      "finishedAt": "2026-12-23T14:06:48.956Z"
+    },
+    {
+      "name": "cursor-medical",
+      "at": 48.94,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:50.604Z",
+      "finishedAt": "2026-12-23T14:06:50.605Z"
+    },
+    {
+      "name": "click-medical",
+      "at": 49.519999999999996,
+      "lateMs": 0,
+      "startedAt": "2026-12-23T14:06:51.183Z",
+      "finishedAt": "2026-12-23T14:06:51.236Z"
+    },
+    {
+      "name": "focus-chat-medical",
+      "at": 50.64,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:52.304Z",
+      "finishedAt": "2026-12-23T14:06:52.305Z"
+    },
+    {
+      "name": "focus-state-handoff",
+      "at": 51.41,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:53.074Z",
+      "finishedAt": "2026-12-23T14:06:53.074Z"
+    },
+    {
+      "name": "focus-handoff-ticket",
+      "at": 53.67,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:06:55.335Z",
+      "finishedAt": "2026-12-23T14:06:55.335Z"
+    },
+    {
+      "name": "new-conversation-missed",
+      "at": 56.85,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:06:58.514Z",
+      "finishedAt": "2026-12-23T14:06:59.004Z"
+    },
+    {
+      "name": "cursor-missed-call",
+      "at": 57.15,
+      "lateMs": 191,
+      "startedAt": "2026-12-23T14:06:59.004Z",
+      "finishedAt": "2026-12-23T14:06:59.004Z"
+    },
+    {
+      "name": "click-missed-call",
+      "at": 57.65,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:06:59.315Z",
+      "finishedAt": "2026-12-23T14:06:59.369Z"
+    },
+    {
+      "name": "focus-outbox-missed",
+      "at": 58.45,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:07:00.114Z",
+      "finishedAt": "2026-12-23T14:07:00.114Z"
+    },
+    {
+      "name": "new-conversation-unknown",
+      "at": 59.36,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:07:01.025Z",
+      "finishedAt": "2026-12-23T14:07:01.488Z"
+    },
+    {
+      "name": "cursor-unknown",
+      "at": 59.709999999999994,
+      "lateMs": 115,
+      "startedAt": "2026-12-23T14:07:01.488Z",
+      "finishedAt": "2026-12-23T14:07:01.489Z"
+    },
+    {
+      "name": "click-unknown",
+      "at": 60.209999999999994,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:07:01.874Z",
+      "finishedAt": "2026-12-23T14:07:01.936Z"
+    },
+    {
+      "name": "focus-chat-unknown",
+      "at": 60.86,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:07:02.524Z",
+      "finishedAt": "2026-12-23T14:07:02.525Z"
+    },
+    {
+      "name": "focus-handoff-unknown",
+      "at": 63.63,
+      "lateMs": 2,
+      "startedAt": "2026-12-23T14:07:05.295Z",
+      "finishedAt": "2026-12-23T14:07:05.296Z"
+    },
+    {
+      "name": "finish-take",
+      "at": 66.08,
+      "lateMs": 1,
+      "startedAt": "2026-12-23T14:07:07.744Z",
+      "finishedAt": "2026-12-23T14:07:07.845Z"
+    }
+  ]
+}

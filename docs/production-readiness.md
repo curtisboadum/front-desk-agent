@@ -16,7 +16,7 @@ Front Desk Agent is **complete as the approved programme deliverable**: a local-
 | n8n 2.50.17 workflow + error trigger headless smoke | `workflows/`, `docs/evidence/fd05-n8n-smoke.txt` |
 | 28 scripted evals, forbidden outputs 0, handoff accuracy 100% (7/7) | `eval-report.json`, `docs/eval-report.md` |
 | 78 tests, 3/3 mutations killed, repository check | `docs/evidence/final-verify.txt` |
-| Local benchmark, landing page, metrics, recorded replay, 68.3 s demo video | `docs/eval-benchmark.json`, `docs/index.html`, `docs/metrics.html`, `docs/media/demo.mp4` |
+| Local benchmark, landing page, metrics, recorded replay, 85.08 s demo video | `docs/eval-benchmark.json`, `docs/index.html`, `docs/metrics.html`, `docs/media/demo.mp4` |
 | Public repo, CI, tag, release, Pages, clean-clone verification | https://github.com/curtisboadum/front-desk-agent · `docs/evidence/publish-gate.md` |
 
 ## What would be needed before live production

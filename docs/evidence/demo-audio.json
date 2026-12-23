@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-23T13:56:20.449Z",
+  "provider": "ElevenLabs",
+  "engine": "eleven_multilingual_v2 with-timestamps",
+  "voice": {
+    "provider": "ElevenLabs",
+    "name": "Curtis Clone",
+    "voice_id": "3BmJa2CD7Ot7CF2vo1Zy",
+    "category": "professional",
+    "owned": true,
+    "model_state": "fine_tuned",
+    "accent": "en-british"
+  },
+  "settings": {
+    "stability": 0.6,
+    "similarity_boost": 0.9,
+    "style": 0,
+    "use_speaker_boost": true,
+    "speed": 1.1
+  },
+  "gate": {
+    "checkedAt": "2026-12-23T13:56:14.612Z",
+    "accountTier": "creator",
+    "accountStatus": "active",
+    "creditsBefore": 6998,
+    "creditLimit": 151090,
+    "remainingBefore": 144092,
+    "remainingAfter": 144092,
+    "costThisRun": 2720,
+    "overageExtensionEnabled": false,
+    "approvedVoiceMatch": true
+  },
+  "request": {
+    "characters": 1177,
+    "characterCost": "518",
+    "requestId": "0aCUaWINY6L6Ach8Fqcr"
+  },
+  "file": {
+    "path": "docs/media/demo-narration.mp3",
+    "bytes": 1348797,
+    "sha256": "2ca6d6b9bb5ee3ebc980f336cdb129db8e8bf0f9d9ae343583872183cd416e25",
+    "durationSeconds": 84.242
+  },
+  "label": "Curtis Clone narration generated fresh for the 2026-12-23 Front Desk Agent demo. The old macOS say narration was retired.",
+  "alignment": {
+    "path": "docs/evidence/demo-alignment.json",
+    "characters": 1177,
+    "endSeconds": 84.242
+  },
+  "qa": {
+    "whisperTranscript": true
+  }
+}

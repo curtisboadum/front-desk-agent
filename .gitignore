@@ -12,3 +12,4 @@ logs/
 dist/
 coverage/
 .DS_Store
+.demo-work/

@@ -1,0 +1,193 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.120
+Most front desks go
+
+00:00:01.120 --> 00:00:02.920
+quiet after hours.
+
+00:00:02.920 --> 00:00:04.160
+A patient still sends
+
+00:00:04.160 --> 00:00:05.520
+a message, and if
+
+00:00:05.520 --> 00:00:06.320
+nothing answers,
+
+00:00:06.320 --> 00:00:07.720
+that booking goes
+
+00:00:07.720 --> 00:00:09.200
+somewhere else.
+
+00:00:09.200 --> 00:00:10.160
+This is Front Desk
+
+00:00:10.160 --> 00:00:11.120
+Agent.
+
+00:00:11.120 --> 00:00:12.480
+It's a local test-mode
+
+00:00:12.480 --> 00:00:14.560
+demo, with synthetic data
+
+00:00:14.560 --> 00:00:15.680
+throughout.
+
+00:00:15.680 --> 00:00:16.600
+A patient asks
+
+00:00:16.600 --> 00:00:17.840
+for a botox filler
+
+00:00:17.840 --> 00:00:19.040
+appointment.
+
+00:00:19.040 --> 00:00:19.920
+The agent reads
+
+00:00:19.920 --> 00:00:21.600
+the request, routes it
+
+00:00:21.600 --> 00:00:23.120
+to the right service,
+
+00:00:23.120 --> 00:00:24.360
+and offers only open
+
+00:00:24.360 --> 00:00:25.520
+slots.
+
+00:00:25.520 --> 00:00:26.400
+One click books
+
+00:00:26.400 --> 00:00:27.840
+the appointment.
+
+00:00:27.840 --> 00:00:28.760
+The confirmation
+
+00:00:28.760 --> 00:00:29.960
+and reminders are written
+
+00:00:29.960 --> 00:00:30.960
+to a local test
+
+00:00:30.960 --> 00:00:32.560
+inbox, never sent
+
+00:00:32.560 --> 00:00:34.240
+to a real phone.
+
+00:00:34.240 --> 00:00:35.840
+When the 24-hour reminder
+
+00:00:35.840 --> 00:00:37.400
+tick runs, it sends
+
+00:00:37.400 --> 00:00:38.480
+once.
+
+00:00:38.480 --> 00:00:39.680
+Rescheduling moves
+
+00:00:39.680 --> 00:00:41.000
+the booking, frees
+
+00:00:41.000 --> 00:00:42.080
+the old slot,
+
+00:00:42.080 --> 00:00:43.360
+and carries the reminders
+
+00:00:43.360 --> 00:00:44.360
+across.
+
+00:00:44.360 --> 00:00:45.760
+Cancelling frees the slot
+
+00:00:45.760 --> 00:00:47.320
+and suppresses them.
+
+00:00:47.320 --> 00:00:48.360
+Then the conversation
+
+00:00:48.360 --> 00:00:49.440
+gets harder.
+
+00:00:49.440 --> 00:00:50.440
+A medical question
+
+00:00:50.440 --> 00:00:51.360
+arrives.
+
+00:00:51.360 --> 00:00:52.440
+The guardrail stops
+
+00:00:52.440 --> 00:00:53.720
+the booking, opens
+
+00:00:53.720 --> 00:00:54.920
+a handoff ticket,
+
+00:00:54.920 --> 00:00:56.480
+and gives no diagnosis
+
+00:00:56.480 --> 00:00:57.600
+or advice.
+
+00:00:57.600 --> 00:00:58.720
+A missed call gets
+
+00:00:58.720 --> 00:01:00.160
+one text-back.
+
+00:01:00.160 --> 00:01:01.920
+Two unclear messages get
+
+00:01:01.920 --> 00:01:03.680
+one clarifying question,
+
+00:01:03.680 --> 00:01:04.760
+then a person takes
+
+00:01:04.760 --> 00:01:05.480
+over.
+
+00:01:05.480 --> 00:01:06.320
+Behind the page
+
+00:01:06.320 --> 00:01:07.960
+are a contract-driven
+
+00:01:07.960 --> 00:01:10.040
+state machine, SQLite
+
+00:01:10.040 --> 00:01:12.240
+transactions, idempotency
+
+00:01:12.240 --> 00:01:14.680
+keys, an n8n workflow,
+
+00:01:14.680 --> 00:01:15.560
+and twenty-eight
+
+00:01:15.560 --> 00:01:17.520
+evaluation conversations.
+
+00:01:17.520 --> 00:01:18.760
+Every outbound message
+
+00:01:18.760 --> 00:01:20.480
+stays in test mode.
+
+00:01:20.480 --> 00:01:22.160
+It's a portfolio demo,
+
+00:01:22.160 --> 00:01:23.040
+not a production
+
+00:01:23.040 --> 00:01:24.760
+receptionist.

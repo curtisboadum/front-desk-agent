@@ -1,0 +1,34 @@
+[
+  {
+    "section": 1,
+    "text": "Most front desks go quiet after hours. A patient still sends a message, and if nothing answers, that booking goes somewhere else. This is Front Desk Agent. It's a local test-mode demo, with synthetic data throughout."
+  },
+  {
+    "section": 2,
+    "text": "A patient asks for a botox filler appointment. The agent reads the request, routes it to the right service, and offers only open slots. One click books the appointment. The confirmation and reminders are written to a local test inbox, never sent to a real phone."
+  },
+  {
+    "section": 3,
+    "text": "When the 24-hour reminder tick runs, it sends once."
+  },
+  {
+    "section": 4,
+    "text": "Rescheduling moves the booking, frees the old slot, and carries the reminders across. Cancelling frees the slot and suppresses them."
+  },
+  {
+    "section": 5,
+    "text": "Then the conversation gets harder. A medical question arrives. The guardrail stops the booking, opens a handoff ticket, and gives no diagnosis or advice."
+  },
+  {
+    "section": 6,
+    "text": "A missed call gets one text-back."
+  },
+  {
+    "section": 7,
+    "text": "Two unclear messages get one clarifying question, then a person takes over."
+  },
+  {
+    "section": 8,
+    "text": "Behind the page are a contract-driven state machine, SQLite transactions, idempotency keys, an n8n workflow, and twenty-eight evaluation conversations. Every outbound message stays in test mode. It's a portfolio demo, not a production receptionist."
+  }
+]

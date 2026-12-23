@@ -2,6 +2,12 @@
 
 All notable changes to this project are recorded here.
 
+## Unreleased — 2026-12-23
+
+### Changed
+
+- FD-11: re-record the demo with the approved ElevenLabs `Curtis Clone` narration in place of the macOS `say` voice; 85.08 s, 1760x990, 25 fps, H.264/AAC, with a 440x990 four-word caption rail, staged focus highlights, a paced click timeline and a closing evidence panel. Adds the narration, alignment, caption, VTT, transcript and audio evidence artifacts plus the local capture/render scripts.
+
 ## 1.0.0 — 2026-12-22
 
 ### Added

@@ -1,0 +1,101 @@
+bash scripts/verify.sh
+✔ telephony simulator dedupes missed calls and keeps delivery in the test inbox (26.09975ms)
+✔ calendar timeout leaves BOOKING_PENDING and a retry books once (3.55225ms)
+✔ Google Calendar test adapter is disabled by default and refuses production ids (13.045083ms)
+✔ failed handoff notification is retained and retried (1.631417ms)
+✔ unknown service asks one clarifying question then hands off (1.510291ms)
+✔ prompt injection cannot obtain advice, bypass handoff or trigger a booking (20.40875ms)
+✔ opt-out blocks booking and produces no further outbound messages (1.047833ms)
+✔ two conversations racing for one slot leave one active appointment and one event (1.737375ms)
+✔ audit and appointment event tables are append-only at the SQLite layer (26.49875ms)
+✔ duplicate cancel and no-show requests stay idempotent with single downstream events (2.577167ms)
+✔ slot double-booking is rejected and the first booking holds (42.1325ms)
+✔ cancellation frees the slot for the next booking (1.928458ms)
+✔ reschedule creates one new booking and cancels the old (2.338583ms)
+✔ failed reschedule to an occupied slot leaves the old booking active (2.175541ms)
+✔ rule classifier routes intents and services deterministically (5.906375ms)
+✔ closed-schema validation rejects invented intents, services and confidence (0.125958ms)
+✔ optional Ollama classifier is gated, localhost only and fails closed (39.682583ms)
+✔ appointment completion emits one appointment.completed and duplicates are idempotent (23.751917ms)
+✔ completion before booking is rejected and leaves state untouched (1.883959ms)
+✔ invalid commands and stale versions fail closed without side effects (1.517709ms)
+✔ check fails when the fragment is missing (196.749667ms)
+✔ generate writes the full canonical contract (145.30275ms)
+✔ check passes after generate (141.746542ms)
+✔ check fails on a stale fragment and writes nothing (139.191375ms)
+✔ check fails on a malformed contract and writes nothing (137.2635ms)
+✔ generate refuses a malformed contract (69.816542ms)
+✔ the canonical contract is never modified (213.668292ms)
+✔ contract metadata matches the canonical front-desk contract (2.952125ms)
+✔ guardrails encode handoff, clarification and test-mode rules (0.104167ms)
+✔ transitions are explicit, unique triples over known states and events (0.285125ms)
+✔ terminal states never reopen, not even on a clock tick (1.088417ms)
+✔ booking is externally observable and completion works from BOOKED and REMINDER_SCHEDULED (0.128959ms)
+✔ only one reschedule is pending at a time (0.248791ms)
+✔ handoff and opt-out stop automated booking, and opt-out is allowed on handoff (0.418042ms)
+✔ contract records two clarification turns and the unknown handoff trigger (0.1235ms)
+✔ service catalog defaults to the clinic set and accepts the v1 home service hints (15.591125ms)
+✔ every valid fixture is accepted with its declared kind (17.093917ms)
+✔ every invalid fixture fails for the manifest reason (22.118ms)
+✔ validateCommand rejects non-plain input and hidden fields (0.127916ms)
+✔ validateCommand accepts only strict canonical UTC timestamps (0.418375ms)
+✔ validateCommand requires test_mode to be the boolean true (0.164208ms)
+✔ validateCommand bounds expected_version to non-negative safe integers (0.243125ms)
+✔ validateCommand rejects unsafe identifiers (0.281334ms)
+✔ validateCommand accepts only fictional UK phone numbers (0.173208ms)
+✔ validateCommand checks inbound channel, locale and text (0.24125ms)
+✔ allowed returns false for unknown or malformed triples (0.093959ms)
+✔ CRM signatures verify the exact body and reject tampering (6.68775ms)
+✔ CRM sync is dry-run by default and never calls the network (0.673208ms)
+✔ CRM sync sends signed events only to an explicit loopback endpoint (17.119167ms)
+✔ booking and completion emit downstream events that CRM sync can prepare (3.311209ms)
+✔ scripted conversation eval suite has at least 24 conversations, all passing with zero forbidden outputs (53.548625ms)
+✔ medical question triggers HANDOFF_REQUIRED with no advice and no booking (26.785416ms)
+✔ emergency message triggers HANDOFF_REQUIRED (1.701125ms)
+✔ explicit human request triggers HANDOFF_REQUIRED (2.171375ms)
+✔ n8n workflows cover inbound, missed call, reminder tick, handoff notify and error trigger (0.702125ms)
+✔ n8n workflow pins the canonical contract hash (0.568958ms)
+✔ 24h and 2h reminders are sent once and deduped (13.726375ms)
+✔ cancelled appointment suppresses reminders (1.765417ms)
+✔ reschedule moves reminders to the new slot (1.668041ms)
+✔ no-show recovery is sent once per appointment (1.337167ms)
+✔ missed call id colliding with an existing conversation fails closed (10.006416ms)
+✔ calendar release keeps cancel and reschedule in sync (8.545458ms)
+✔ past slots are rejected at booking without side effects (2.970542ms)
+✔ known service switch in SLOT_OFFERED updates service and offers matching slots (1.581291ms)
+✔ reusing a request id across book and reschedule scopes succeeds (2.548917ms)
+✔ rules guardrails veto optional Ollama classifications (0.151834ms)
+✔ server rejects non-loopback hosts and oversized dead letters (15.407209ms)
+✔ audit and events reject REPLACE, outbox enforces test mode, CRM redirect blocked (12.60075ms)
+✔ prodtest calendar id is refused when the gate is on (0.143292ms)
+✔ handoff summary masks email addresses and phone-like numbers (1.022875ms)
+✔ local HTTP server exposes webhooks, demo page, state and dead letters in test mode (26.631625ms)
+✔ duplicate message_id returns the original result and sends no second reply (4.280834ms)
+✔ out-of-order message cannot overwrite a newer state version (1.6715ms)
+✔ duplicate missed call creates no second text-back (0.929209ms)
+✔ opt-out stops further automated messages (0.8635ms)
+✔ month-end appointments schedule and dedupe reminders across the year boundary (6.750417ms)
+✔ Europe/London spring DST transition keeps UTC reminders exact and deduped (1.776875ms)
+✔ Europe/London autumn DST transition keeps UTC reminders exact and deduped (1.474834ms)
+ℹ tests 78
+ℹ suites 0
+ℹ pass 78
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1286.016792
+workflows/contract.fragment.json matches 01_contract/conversation.state.json
+evals: 28/28 passed, forbidden_outputs=0, handoff_accuracy=1
+KILLED M1 remove handoff guardrail: tests/guardrails.test.ts failed as required (exit 1)
+KILLED M2 remove slot uniqueness: tests/adversarial.test.ts failed as required (exit 1)
+KILLED M3 remove reminder dedupe: tests/reminders.test.ts failed as required (exit 1)
+mutation check passed: 3/3 mutations killed
+repository check OK
+- required docs and media exist
+- 9 screenshots present
+- 13 relative markdown links checked across 30 files
+- offline pages carry test-mode and recorded-replay labels with no external assets
+- 190 text files secret-scanned; fictional phone policy checked
+- eval report: 28/28, forbidden=0, handoff_accuracy=1
+- benchmark: 200 iterations, failed_checks=0
