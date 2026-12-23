@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build <=4-word caption cues from the ElevenLabs character alignment and the
+// Build <=4-word caption cues from the voiceover character alignment and the
 // section texts. No caption text is timed by a separate ASR pass.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -44,7 +44,7 @@ function groupText(text) {
 }
 
 const joined = sections.map((sec) => sec.text.trim().replace(/\s+/g, ' ')).join(' ');
-if (joined !== s) throw new Error('section texts do not match the ElevenLabs alignment text');
+if (joined !== s) throw new Error('section texts do not match the voiceover alignment text');
 const cues = [];
 let q = 0;
 for (const sec of sections) {
@@ -95,7 +95,7 @@ const vtt = ['WEBVTT', ''];
 for (const c of cues) vtt.push(stamp(c.start) + ' --> ' + stamp(c.end), c.caption, '');
 writeFileSync(resolve(root, 'docs/media/demo.vtt'), vtt.join('\n'));
 
-const transcript = ['Front Desk Agent demo: transcript', '', 'Curtis Clone narration (ElevenLabs). Local test mode. Synthetic data only.', ''];
+const transcript = ['Front Desk Agent demo: transcript', '', 'Voice narration. Local test mode. Synthetic data only.', ''];
 let lastGroup = 0;
 for (const c of cues) {
   if (c.group !== lastGroup) {

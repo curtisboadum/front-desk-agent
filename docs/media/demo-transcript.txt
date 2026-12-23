@@ -1,6 +1,6 @@
 Front Desk Agent demo: transcript
 
-Curtis Clone narration (ElevenLabs). Local test mode. Synthetic data only.
+Voice narration. Local test mode. Synthetic data only.
 
 [00:00]
   Most front desks go

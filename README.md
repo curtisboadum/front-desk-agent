@@ -81,7 +81,7 @@ Requirements: Node 26 (built-ins only; no install step). `npm run verify`, `npm 
 | Mutation checks | 3/3 killed (handoff guardrail, slot uniqueness, reminder dedupe) | `docs/evidence/final-verify.txt` |
 | Local in-memory benchmark (200 iterations, Apple M4 Pro, rules mode) | median: route+offer 0.156 ms, book 0.124 ms, reminders 0.091/0.090 ms, complete 0.090 ms | `docs/eval-benchmark.json` |
 | n8n headless smoke (2.50.17) | import, publish, inbound webhook, missed-call webhook, error-trigger dead letter passed | `docs/evidence/fd05-n8n-smoke.txt` |
-| Demo video | 85.08s, 1760x990, 25 fps, H.264/AAC, ElevenLabs Curtis Clone narration, 4-word caption rail + poster | `docs/media/demo.mp4` |
+| Demo video | 85.08s, 1760x990, 25 fps, H.264/AAC, voice narration, 4-word caption rail + poster | `docs/media/demo.mp4` |
 
 Benchmarks are local in-memory SQLite timings for synthetic traffic, not a production SLA. See `docs/limits.md`.
 

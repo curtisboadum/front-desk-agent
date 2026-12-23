@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Record the Front Desk Agent demo take at 1320x990, with UI actions scheduled
-// against the ElevenLabs narration cue timeline.
+// against the voiceover cue timeline.
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';

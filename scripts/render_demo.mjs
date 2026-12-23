@@ -98,7 +98,7 @@ try {
   filters.push('[v0][v1]concat=n=2:v=1:a=0,trim=end_frame=' + N + ',setpts=PTS-STARTPTS[visual]');
   filters.push(`[${railIndex}:v]fps=${FPS},scale=440:990,setsar=1,format=yuv420p[rail]`);
   filters.push('[visual][rail]hstack=inputs=2:shortest=1,format=yuv420p[v]');
-  args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', `${audioIndex}:a:0`, '-af', 'apad=pad_dur=0.9,volume=3.5dB', '-t', (N / FPS).toFixed(3), '-r', String(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-metadata', 'title=Front Desk Agent — local test-mode demo', '-metadata', 'comment=Curtis Clone narration (ElevenLabs, eleven_multilingual_v2). 1320x990 local capture plus 440x990 caption rail. Synthetic test mode only.', finalVideo);
+  args.push('-filter_complex', filters.join(';'), '-map', '[v]', '-map', `${audioIndex}:a:0`, '-af', 'apad=pad_dur=0.9,volume=3.5dB', '-t', (N / FPS).toFixed(3), '-r', String(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', '-metadata', 'title=Front Desk Agent — local test-mode demo', '-metadata', 'comment=Voiceover narration. 1320x990 local capture plus 440x990 caption rail. Synthetic test mode only.', finalVideo);
   run('ffmpeg', args);
   // Extract poster frame from the final film.
   const posterAt = cueTimeCheck('One click books').toFixed(2);
