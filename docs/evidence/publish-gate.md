@@ -44,7 +44,7 @@ Publish approved and executed under the owner's explicit "go" instruction for th
 
 ## Demo re-record (FD-11) — 23 December 2026
 
-- Commits `a3eddb5f91ff5d12ffc7a78758096246e1445a05` — "FD-11: re-record demo with ElevenLabs Curtis Clone voice" — and `c301a605bf4230ec26571c66ffd408933938c6d0` — evidence hash alignment, release label v1.0.1 and case-study note. Current GitHub Pages build at `c301a60` completed at 2026-12-23T14:21:21Z.
+- Commits `a3eddb5f91ff5d12ffc7a78758096246e1445a05` — "FD-11: re-record demo with ElevenLabs Curtis Clone voice" — and `c301a605bf4230ec26571c66ffd408933938c6d0` — evidence hash alignment, release label v1.0.1 and case-study note. Current GitHub Pages build at `9ac5580` (docs-only verification transcript) completed at 2026-12-23T14:22:35Z.
 - Live `/` returns 200 and is byte-identical to local `docs/index.html`: SHA-256 `4e7ba706b56bda585642a287a6bc126f43d2e3bca537f95331e7be8976730a77`. Live copy includes "Watch the 85s demo", "Curtis Clone narration", release v1.0.1 and the transcript link.
 - Live `/media/demo.mp4` supports range requests (206) and is byte-identical to local `docs/media/demo.mp4`: 5,163,170 bytes, SHA-256 `76c5c78cb98726e078d01ddf6d322dd16f8f22b04ee39f7e3f4e326c8d64b8cf`, 85.08 s, 1760x990, 25 fps, H.264/AAC, 2,127 frames.
 - `make verify` exit 0: 78/78 tests, 28/28 evals, forbidden outputs 0, handoff accuracy 1, 3/3 mutations killed, repository check OK (`docs/evidence/demo-final-verify.txt`).
