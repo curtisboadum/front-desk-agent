@@ -26,7 +26,7 @@
     "creditLimit": 151090,
     "remainingBefore": 144092,
     "remainingAfter": 144092,
-    "costThisRun": 2720,
+    "remainingAfterNote": "Immediate subscription read returned 144092; ElevenLabs reported a character-cost header of 518 for this request.",
     "overageExtensionEnabled": false,
     "approvedVoiceMatch": true
   },
@@ -46,8 +46,5 @@
     "path": "docs/evidence/demo-alignment.json",
     "characters": 1177,
     "endSeconds": 84.242
-  },
-  "qa": {
-    "whisperTranscript": true
   }
 }
